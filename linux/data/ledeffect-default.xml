@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<effect sel="11">
+    <item speed="1" brightness="5" deriction="0" selection="0" />
+    <item speed="1" brightness="5" deriction="0" selection="0" />
+    <item speed="2" brightness="5" deriction="0" selection="1" />
+    <item speed="2" brightness="5" deriction="0" selection="1" />
+    <item speed="1" brightness="5" deriction="1" selection="1" />
+    <item speed="1" brightness="5" deriction="0" selection="1" />
+    <item speed="1" brightness="5" deriction="0" selection="1" />
+    <item speed="1" brightness="5" deriction="0" selection="1" />
+    <item speed="2" brightness="5" deriction="0" selection="0" />
+    <item speed="1" brightness="5" deriction="0" selection="1" />
+    <item speed="1" brightness="5" deriction="0" selection="1" />
+    <item speed="1" brightness="5" deriction="0" selection="1" />
+    <item speed="1" brightness="5" deriction="0" selection="1" />
+    <item speed="2" brightness="5" deriction="0" selection="1" />
+    <item speed="1" brightness="5" deriction="0" selection="1" />
+    <item speed="2" brightness="5" deriction="0" selection="1" />
+    <item speed="1" brightness="5" deriction="0" selection="1" />
+    <item speed="1" brightness="5" deriction="0" selection="1" />
+    <item speed="1" brightness="5" deriction="0" selection="1" />
+    <item speed="1" brightness="5" deriction="0" selection="1" />
+    <item speed="2" brightness="5" deriction="0" selection="1" />
+    <item speed="1" brightness="5" deriction="0" selection="1" />
+</effect>
