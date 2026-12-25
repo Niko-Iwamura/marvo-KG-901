@@ -1,0 +1,69 @@
+name: Inspect KG-901 vendor package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/inspect-vendor.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract and inspect vendor archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full file binutils
+          mkdir -p inspection/unpacked inspection/static
+          sha256sum Keyboard_software.7z | tee inspection/archive-sha256.txt
+          7z l -slt Keyboard_software.7z > inspection/archive-listing.txt
+          7z x -y Keyboard_software.7z -oinspection/unpacked > inspection/extract.log
+          for pass in 1 2; do
+            while IFS= read -r -d '' archive; do
+              out="${archive%.*}.extracted"
+              mkdir -p "$out"
+              7z x -y "$archive" "-o$out" >> inspection/nested-extract.log 2>&1 || true
+            done < <(find inspection/unpacked -type f \( -iname '*.7z' -o -iname '*.zip' -o -iname '*.rar' \) -print0)
+          done
+          find inspection/unpacked -type f -printf '%p\t%s bytes\n' | sort > inspection/file-inventory.txt
+          find inspection/unpacked -type f -print0 | while IFS= read -r -d '' f; do
+            rel="${f#inspection/unpacked/}"
+            printf '\n===== %s =====\n' "$rel"
+            file "$f"
+          done > inspection/file-types.txt
+          find inspection/unpacked -type f \( -iname '*.exe' -o -iname '*.dll' -o -iname '*.sys' -o -iname '*.ocx' \) -print0 |
+          while IFS= read -r -d '' f; do
+            rel="${f#inspection/unpacked/}"
+            safe="$(printf '%s' "$rel" | tr '/ ' '__')"
+            {
+              echo "===== $rel ====="
+              file "$f"
+              echo "--- PE headers ---"
+              objdump -x "$f" 2>&1 | head -n 180 || true
+              echo "--- ASCII strings ---"
+              strings -a -n 5 "$f" | head -n 3000 || true
+              echo "--- UTF-16LE strings ---"
+              strings -el -n 5 "$f" | head -n 3000 || true
+            } > "inspection/static/$safe.txt"
+          done
+          echo "Inspection complete."
+          cat inspection/archive-sha256.txt
+          cat inspection/file-inventory.txt
+          cat inspection/file-types.txt
+
+      - name: Upload inspection bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: kg901-vendor-inspection
+          path: inspection/
+          if-no-files-found: error
+          retention-days: 14
