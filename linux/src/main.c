@@ -480,8 +480,9 @@ int main(int argc, char **argv)
         char *map = kg_data_path("positions.xml");
         GError *error = NULL;
         gboolean ok = kg_keyboard_load(&keyboard, map, &error) && kg_profile_load(&profile, &error);
-        if (ok) g_print("Validated %u visible keyboard keys and %u macro groups.\n",
-                        keyboard.keys->len, profile.macro_groups->len);
+        ok = ok && profile.led_count == 22 && profile.record_assignments->len == 6 && profile.side_count == 12;
+        if (ok) g_print("Validated %u visible keyboard keys, %u macro groups, %u recorded key assignments, %d Panel LED entries and %d side-light entries.\n",
+                        keyboard.keys->len, profile.macro_groups->len, profile.record_assignments->len, profile.led_count, profile.side_count);
         else g_printerr("Data validation failed: %s\n", error ? error->message : "unknown error");
         g_clear_error(&error);
         g_free(map);
