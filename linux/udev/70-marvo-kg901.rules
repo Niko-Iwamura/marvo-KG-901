@@ -1,0 +1,2 @@
+# Marvo KG-901 — let the active desktop user access the matching HID interface.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1a2c", ATTRS{idProduct}=="99f4", TAG+="uaccess"
