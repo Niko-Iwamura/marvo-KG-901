@@ -41,7 +41,23 @@ Root `effect` has `sel` (selected effect index). It contains 22 ordered `item` e
 - `deriction`: vendor's misspelled attribute; preserve this exact spelling for compatibility.
 - `selection`: 0/1 flag.
 
-The UI definition in `dlg_main.xml` declares different control layouts across four effect pages: page templates include speed+brightness+direction, speed+brightness, brightness-only, and brightness plus M1/M2 loader controls. Do not assume every effect meaningfully uses every field just because the XML stores four attributes. The exact effect-to-page binding must be established from the executable's event handlers before presenting unsupported controls as active.
+The UI definition in `dlg_main.xml` declares four control layouts, and the executable's selection handler maps all 22 effects to them. The 22-byte selector table is at PE virtual address `0x41f538`:
+
+```text
+00 00 01 01 02 02 02 02 01 01 01 01 01 01 01 01 01 01 01 01 01 03
+```
+
+The jump table at `0x41f528` maps selector values to the nested tab page: selector `0` -> page 2 (Brightness only), `1` -> page 1 (Speed + Brightness), `2` -> page 0 (Speed + Brightness + Left/Right direction), and `3` -> page 3 (Custom Button loader). The resulting effect mapping is:
+
+| Effect indices | Effect names | Original controls |
+|---|---|---|
+| 0–1 | Long Bright; Game Ladder | Brightness only |
+| 2–3 | Breathe; Shadows Move Forward | Speed + Brightness |
+| 4–7 | Go With The Flow; Peak Turn; Hug Each Other; Sparkling | Speed + Brightness + Left/Right direction |
+| 8–20 | Ripples through Startup Screen | Speed + Brightness |
+| 21 | Custom Button | Brightness + M1/M2 loader; speed slider is hidden |
+
+The second 22-byte selector table at `0x41f560` repeats this mapping for the other update path. The Linux GTK page now follows this recovered mapping. The screenshot with `Startup Screen` selected (effect 20) visibly shows Speed and Brightness only, consistent with page 1. Do not assume every effect meaningfully uses every field just because the XML stores four attributes; hidden fields are retained when saving so per-effect XML data is not discarded.
 
 ### macro.xml
 
@@ -61,7 +77,7 @@ A Linux editor should expose the assignment target separately from the event lis
 
 ### sidemodel.xml
 
-Root `effect` has `sel` and 12 ordered `item` elements, each with a `brightness` attribute. The recovered values include 4 and 7. This is a different scale from the Panel LED slider's 0–5 range. Preserve the observed 12-channel model and do not clamp it to the Panel LED range. The meaning/order of the 12 channels and the device command used to apply them remain to be established.
+Root `effect` has `sel` and 12 ordered `item` elements, each with a `brightness` attribute. The `dlg_main.xml` Side LED page defines 12 matching effect choices in this exact order: Brilliant and brilliant, Spectral Cycle, Color breathing, Red Fixed_on, Green Fixed_on, Blue Fixed_on, Yellow Fixed_on, Violet Fixed_on, Indigo Fixed_on, White Fixed_on, Mixed color Fixed_on, Lighting off. The Side LED brightness slider is explicitly 0–7 (different from Panel LED's 0–5 range); the recovered default values include 4 and 7. The GTK port now uses a 12-item effect dropdown and one 0–7 brightness control, persisting the selected index and all 12 per-effect values. The vendor XML marks this Side LED page `visible="0"`, but the controls and data model are present in the original resources. The actual device command is still unknown and is not sent.
 
 ### positions.xml
 
