@@ -84,12 +84,18 @@ bool kg_device_query(KgDevice *device, uint8_t response[KG901_REPORT_LEN], wchar
         if (error_out) { const wchar_t *e = hid_error(device->handle); *error_out = e ? wcsdup(e) : NULL; }
         return false;
     }
-    memset(response, 0, KG901_REPORT_LEN);
-    response[0] = KG901_REPORT_ID;
-    if (hid_get_feature_report(device->handle, response, KG901_REPORT_LEN) < 0) {
+    /* The kernel only accepts a feature-report read whose length is a
+     * multiple of 8 (observed: 16, 24, 32, ... succeed; 8 fails with
+     * -EINVAL). Read into a padded buffer, then copy the first
+     * KG901_REPORT_LEN bytes back out. */
+    uint8_t padded[KG901_REPORT_LEN * 8] = { 0 };
+    padded[0] = KG901_REPORT_ID;
+    int got = hid_get_feature_report(device->handle, padded, sizeof(padded));
+    if (got < KG901_REPORT_LEN) {
         if (error_out) { const wchar_t *e = hid_error(device->handle); *error_out = e ? wcsdup(e) : NULL; }
         return false;
     }
+    memcpy(response, padded, KG901_REPORT_LEN);
     return true;
 }
 

@@ -8,7 +8,7 @@
 #include <wchar.h>
 
 typedef struct {
-    GtkWidget *window, *status_label, *device_combo, *effect_combo;
+    GtkWidget *window, *status_label, *device_state, *device_combo, *effect_combo;
     GtkWidget *speed_spin, *brightness_spin, *direction_combo, *loader_combo;
     GtkWidget *speed_row, *brightness_row, *direction_row, *loader_row;
     GtkWidget *hardware_write_check, *group_combo, *macro_code_spin;
@@ -85,7 +85,16 @@ static void device_refresh(KgApp *app)
         g_free(label);
     }
     if (app->device_infos->len) {
-        gtk_combo_box_set_active(GTK_COMBO_BOX(app->device_combo), 0);
+        /* Prefer the vendor interface that owns the LED feature reports.
+         * The plain keyboard usage page (0x0001/0x0006) is a different
+         * node and does not answer 07 FF writes, so default to a vendor
+         * usage page (0xFF00+) when one is present. */
+        guint pick = 0;
+        for (guint i = 0; i < app->device_infos->len; ++i) {
+            KgDeviceInfo *info = g_ptr_array_index(app->device_infos, i);
+            if (info->usage_page >= 0xFF00) { pick = i; break; }
+        }
+        gtk_combo_box_set_active(GTK_COMBO_BOX(app->device_combo), (gint)pick);
         app_set_status(app, "Compatible 1a2c:99f4 HID interface found. Select it and connect.");
     } else app_set_status(app, "No 1a2c:99f4 interface found. Check cable and udev permissions.");
 }
@@ -134,6 +143,18 @@ static void on_query(GtkButton *button, gpointer data)
         response[4], response[5], response[6], response[7]);
     app_set_status(app, message);
     g_free(message);
+
+    /* Persistent readback indicator: distinct from the transient status
+     * line so the last successful read stays visible. Only fields we can
+     * actually verify are shown; the report is otherwise all-zero. */
+    if (app->device_state) {
+        char *state = g_strdup_printf(
+            "Read @ %02X: %02X %02X %02X %02X %02X %02X %02X",
+            response[0], response[1], response[2], response[3],
+            response[4], response[5], response[6], response[7]);
+        gtk_label_set_text(GTK_LABEL(app->device_state), state);
+        g_free(state);
+    }
 }
 
 static unsigned active_effect(KgApp *app)
@@ -352,6 +373,11 @@ static GtkWidget *build_device_bar(KgApp *app)
     g_signal_connect(connect, "clicked", G_CALLBACK(on_connect), app);
     g_signal_connect(disconnect, "clicked", G_CALLBACK(on_disconnect), app);
     g_signal_connect(query, "clicked", G_CALLBACK(on_query), app);
+    /* Persistent readback slot: fills on "Read device status", stays put
+     * so the last successful read is visible next to the transient line. */
+    app->device_state = gtk_label_new("");
+    gtk_label_set_xalign(GTK_LABEL(app->device_state), 0.0);
+    gtk_box_pack_start(GTK_BOX(row), app->device_state, FALSE, FALSE, 0);
     return row;
 }
 

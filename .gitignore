@@ -1,0 +1,7 @@
+# Build artifacts
+*.o
+linux/marvo-kg901
+linux/.data-dir-*
+
+# Local dependency extraction (hidapi etc.)
+linux/.local/
