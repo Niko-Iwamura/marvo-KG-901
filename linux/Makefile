@@ -4,7 +4,7 @@ PREFIX ?= /usr/local
 DATADIR ?= $(PREFIX)/share/marvo-kg901
 HIDAPI_PKG ?= $(shell $(PKG_CONFIG) --exists hidapi-hidraw && echo hidapi-hidraw || echo hidapi)
 PKGS = gtk+-3.0 libxml-2.0 $(HIDAPI_PKG)
-CPPFLAGS += -Isrc -DDATA_DIR=\\\"$(DATADIR)\\\" $(shell $(PKG_CONFIG) --cflags $(PKGS))
+CPPFLAGS += -Isrc -DDATA_DIR=\"$(DATADIR)\" $(shell $(PKG_CONFIG) --cflags $(PKGS))
 CFLAGS ?= -O2 -g
 CFLAGS += -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wformat=2 -Wshadow
 LDLIBS += $(shell $(PKG_CONFIG) --libs $(PKGS))
