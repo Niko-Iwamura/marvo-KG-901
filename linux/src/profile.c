@@ -233,11 +233,11 @@ static void load_side_model(KgProfile *profile)
     xmlDoc *doc = xmlReadFile(source, NULL, XML_PARSE_NONET | XML_PARSE_NOERROR | XML_PARSE_NOWARNING);
     if (doc) {
         xmlNode *root = xmlDocGetRootElement(doc);
-        profile->side_selected = prop_int(root, "sel", 0);
+        profile->side_selected = CLAMP(prop_int(root, "sel", 0), 0, 11);
         int index = 0;
         for (xmlNode *node = root ? root->children : NULL; node && index < 12; node = node->next) {
             if (node->type != XML_ELEMENT_NODE || xmlStrcmp(node->name, BAD_CAST "item") != 0) continue;
-            profile->side_brightness[index++] = CLAMP(prop_int(node, "brightness", 5), 0, 255);
+            profile->side_brightness[index++] = CLAMP(prop_int(node, "brightness", 5), 0, 7);
         }
         profile->side_count = index;
         xmlFreeDoc(doc);
@@ -355,9 +355,9 @@ bool kg_profile_save_records(KgProfile *profile, GError **error)
 bool kg_profile_save_side_model(KgProfile *profile, GError **error)
 {
     GString *xml = g_string_new("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
-    g_string_append_printf(xml, "<effect sel=\"%d\">\n", CLAMP(profile->side_selected, 0, 255));
+    g_string_append_printf(xml, "<effect sel=\"%d\">\n", CLAMP(profile->side_selected, 0, 11));
     for (int i = 0; i < 12; ++i)
-        g_string_append_printf(xml, "  <item brightness=\"%d\" />\n", CLAMP(profile->side_brightness[i], 0, 255));
+        g_string_append_printf(xml, "  <item brightness=\"%d\" />\n", CLAMP(profile->side_brightness[i], 0, 7));
     g_string_append(xml, "</effect>\n");
     char *path = kg_user_path("sidemodel.xml");
     bool ok = g_file_set_contents(path, xml->str, xml->len, error);
