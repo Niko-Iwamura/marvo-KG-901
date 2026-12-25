@@ -10,7 +10,7 @@
 typedef struct {
     GtkWidget *window, *status_label, *device_combo, *effect_combo;
     GtkWidget *speed_spin, *brightness_spin, *direction_combo, *selection_check;
-    GtkWidget *hardware_write_check, *group_combo, *macro_code_spin;
+    GtkWidget *hardware_write_check, *group_combo, *macro_code_spin;\n    GtkWidget *side_spin[12];
     GtkWidget *macro_state_combo, *macro_delay_spin, *macro_name_entry, *macro_tree;
     GtkListStore *macro_store;
     GPtrArray *device_infos;
@@ -441,6 +441,50 @@ static GtkWidget *build_macro_page(KgApp *app)
     return outer;
 }
 
+static void on_save_side_model(GtkButton *button, gpointer data)
+{
+    (void)button;
+    KgApp *app = data;
+    for (int i = 0; i < 12; ++i)
+        app->profile.side_brightness[i] = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(app->side_spin[i]));
+    GError *error = NULL;
+    if (!kg_profile_save_side_model(&app->profile, &error)) {
+        app_set_status(app, error ? error->message : "Could not save side-light profile.");
+        g_clear_error(&error);
+        return;
+    }
+    app_set_status(app, "12-channel side-light profile saved locally. No device command is mapped yet.");
+}
+
+static GtkWidget *build_side_page(KgApp *app)
+{
+    GtkWidget *outer = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
+    gtk_container_set_border_width(GTK_CONTAINER(outer), 12);
+    gtk_box_pack_start(GTK_BOX(outer), make_label("Side-light profile (12 vendor channels)"), FALSE, FALSE, 0);
+    GtkWidget *grid = gtk_grid_new();
+    gtk_grid_set_row_spacing(GTK_GRID(grid), 8);
+    gtk_grid_set_column_spacing(GTK_GRID(grid), 12);
+    for (int i = 0; i < 12; ++i) {
+        char *label = g_strdup_printf("Channel %02d", i + 1);
+        GtkWidget *spin = gtk_spin_button_new_with_range(0, 255, 1);
+        gtk_spin_button_set_value(GTK_SPIN_BUTTON(spin), app->profile.side_brightness[i]);
+        app->side_spin[i] = spin;
+        gtk_grid_attach(GTK_GRID(grid), make_label(label), (i % 3) * 2, i / 3, 1, 1);
+        gtk_grid_attach(GTK_GRID(grid), spin, (i % 3) * 2 + 1, i / 3, 1, 1);
+        g_free(label);
+    }
+    gtk_box_pack_start(GTK_BOX(outer), grid, FALSE, FALSE, 0);
+    GtkWidget *save = gtk_button_new_with_label("Save side-light XML");
+    gtk_widget_set_halign(save, GTK_ALIGN_START);
+    gtk_box_pack_start(GTK_BOX(outer), save, FALSE, FALSE, 0);
+    GtkWidget *note = gtk_label_new("Values are read from the original sidemodel.xml (including 4 and 7). The 12 channels can be edited and saved locally. The side-light HID command remains unknown, so this page does not send anything to the keyboard.");
+    gtk_label_set_line_wrap(GTK_LABEL(note), TRUE);
+    gtk_widget_set_halign(note, GTK_ALIGN_START);
+    gtk_box_pack_start(GTK_BOX(outer), note, FALSE, FALSE, 0);
+    g_signal_connect(save, "clicked", G_CALLBACK(on_save_side_model), app);
+    return outer;
+}
+
 static GtkWidget *build_profiles_page(void)
 {
     GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
@@ -519,7 +563,7 @@ int main(int argc, char **argv)
     gtk_box_pack_start(GTK_BOX(root), notebook, TRUE, TRUE, 0);
     gtk_notebook_append_page(GTK_NOTEBOOK(notebook), build_keyboard_page(&app), gtk_label_new("Keyboard"));
     gtk_notebook_append_page(GTK_NOTEBOOK(notebook), build_lighting_page(&app), gtk_label_new("Panel LED"));
-    gtk_notebook_append_page(GTK_NOTEBOOK(notebook), build_macro_page(&app), gtk_label_new("Macro editor"));
+    gtk_notebook_append_page(GTK_NOTEBOOK(notebook), build_macro_page(&app), gtk_label_new("Macro editor"));\n    gtk_notebook_append_page(GTK_NOTEBOOK(notebook), build_side_page(&app), gtk_label_new("Side lights"));
     gtk_notebook_append_page(GTK_NOTEBOOK(notebook), build_profiles_page(), gtk_label_new("Profiles / notes"));
     app.status_label = gtk_label_new("Starting…");
     gtk_label_set_line_wrap(GTK_LABEL(app.status_label), TRUE);
