@@ -10,7 +10,8 @@
 typedef struct {
     GtkWidget *window, *status_label, *device_combo, *effect_combo;
     GtkWidget *speed_spin, *brightness_spin, *direction_combo, *selection_check;
-    GtkWidget *hardware_write_check, *group_combo, *macro_code_spin;\n    GtkWidget *side_spin[12];
+    GtkWidget *hardware_write_check, *group_combo, *macro_code_spin;
+    GtkWidget *side_spin[12];
     GtkWidget *macro_state_combo, *macro_delay_spin, *macro_name_entry, *macro_tree;
     GtkListStore *macro_store;
     GPtrArray *device_infos;
@@ -563,7 +564,8 @@ int main(int argc, char **argv)
     gtk_box_pack_start(GTK_BOX(root), notebook, TRUE, TRUE, 0);
     gtk_notebook_append_page(GTK_NOTEBOOK(notebook), build_keyboard_page(&app), gtk_label_new("Keyboard"));
     gtk_notebook_append_page(GTK_NOTEBOOK(notebook), build_lighting_page(&app), gtk_label_new("Panel LED"));
-    gtk_notebook_append_page(GTK_NOTEBOOK(notebook), build_macro_page(&app), gtk_label_new("Macro editor"));\n    gtk_notebook_append_page(GTK_NOTEBOOK(notebook), build_side_page(&app), gtk_label_new("Side lights"));
+    gtk_notebook_append_page(GTK_NOTEBOOK(notebook), build_macro_page(&app), gtk_label_new("Macro editor"));
+    gtk_notebook_append_page(GTK_NOTEBOOK(notebook), build_side_page(&app), gtk_label_new("Side lights"));
     gtk_notebook_append_page(GTK_NOTEBOOK(notebook), build_profiles_page(), gtk_label_new("Profiles / notes"));
     app.status_label = gtk_label_new("Starting…");
     gtk_label_set_line_wrap(GTK_LABEL(app.status_label), TRUE);
