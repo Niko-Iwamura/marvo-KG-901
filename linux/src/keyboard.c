@@ -14,6 +14,7 @@ static void key_free(gpointer ptr)
     KgKey *key = ptr;
     if (!key) return;
     g_free(key->name);
+    g_free(key->alternate_name);
     g_free(key);
 }
 
@@ -91,6 +92,9 @@ bool kg_keyboard_load(KgKeyboard *keyboard, const char *path, GError **error)
         xmlChar *name = xmlGetProp(node, BAD_CAST "name");
         key->name = name ? g_strdup((const char *)name) : g_strdup("");
         if (name) xmlFree(name);
+        xmlChar *alternate = xmlGetProp(node, BAD_CAST "alt");
+        key->alternate_name = alternate ? g_strdup((const char *)alternate) : NULL;
+        if (alternate) xmlFree(alternate);
         g_ptr_array_add(keyboard->keys, key);
     }
     xmlFreeDoc(doc);
@@ -195,8 +199,11 @@ static gboolean key_press(GtkWidget *widget, GdkEventButton *event, gpointer use
             gtk_widget_queue_draw(widget);
             GtkWidget *label = g_object_get_data(G_OBJECT(widget), "selection-label");
             if (label) {
-                char *text = g_strdup_printf("%s — Windows VK %d, USB HID usage %d (0x%02X)",
-                    key->name, key->vk, key->usage, key->usage);
+                char *text = key->alternate_name
+                    ? g_strdup_printf("%s / %s — normal key: %s; USB HID usage %d (0x%02X)",
+                        key->alternate_name, key->name, key->name, key->usage, key->usage)
+                    : g_strdup_printf("%s — Windows VK %d, USB HID usage %d (0x%02X)",
+                        key->name, key->vk, key->usage, key->usage);
                 gtk_label_set_text(GTK_LABEL(label), text);
                 g_free(text);
             }
