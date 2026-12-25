@@ -20,8 +20,8 @@ check-deps:
 	@$(PKG_CONFIG) --exists $(PKGS) || { echo "Missing development dependencies. Install libgtk-3-dev libhidapi-dev libxml2-dev pkg-config." >&2; exit 1; }
 
 $(DATA_DIR_STAMP):
-\trm -f .data-dir-*
-\ttouch $@
+	rm -f .data-dir-*
+	touch $@
 
 $(OBJECTS): $(DATA_DIR_STAMP)
 
