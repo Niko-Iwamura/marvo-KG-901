@@ -31,4 +31,5 @@ bool kg_profile_load(KgProfile *profile, GError **error);
 bool kg_profile_save_led(KgProfile *profile, GError **error);
 bool kg_profile_save_macros(KgProfile *profile, GError **error);
 bool kg_profile_save_records(KgProfile *profile, GError **error);
+bool kg_profile_save_side_model(KgProfile *profile, GError **error);
 #endif
