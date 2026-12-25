@@ -8,7 +8,7 @@ on:
       - "linux/data/**"
       - "linux/Makefile"
       - "linux/udev/**"
-      - "linux/README.md"
+      - "linux/README.md"\n      - "linux/docs/**"
       - ".github/workflows/build-linux.yml"
   pull_request:
     paths:
@@ -44,7 +44,7 @@ jobs:
             file "$image" | grep -q "PNG image data, 600 x 291"
           done
       - name: Bundle source and binary
-        run: tar -czf marvo-kg901-linux-build.tar.gz Makefile README.md src data udev marvo-kg901
+        run: tar -czf marvo-kg901-linux-build.tar.gz Makefile README.md docs src data udev marvo-kg901
       - uses: actions/upload-artifact@v4
         with:
           name: marvo-kg901-linux-build
