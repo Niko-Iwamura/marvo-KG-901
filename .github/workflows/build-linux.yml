@@ -10,7 +10,6 @@ on:
       - "linux/udev/**"
       - "linux/README.md"
       - "linux/docs/**"
-      - "linux/docs/**"
       - ".github/workflows/build-linux.yml"
   pull_request:
     paths:
