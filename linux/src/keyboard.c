@@ -6,6 +6,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define KEYBOARD_CANVAS_WIDTH 600.0
+#define KEYBOARD_CANVAS_HEIGHT 291.0
+
 static void key_free(gpointer ptr)
 {
     KgKey *key = ptr;
@@ -26,6 +29,7 @@ void kg_keyboard_clear(KgKeyboard *keyboard)
 {
     if (keyboard->keys) g_ptr_array_unref(keyboard->keys);
     g_free(keyboard->selected_name);
+    if (keyboard->background) cairo_surface_destroy(keyboard->background);
     memset(keyboard, 0, sizeof(*keyboard));
 }
 
@@ -39,6 +43,30 @@ static int attr_int(xmlNode *node, const char *name, int fallback)
     if (end && (*end == '\0' || g_ascii_isspace(*end))) value = (int)parsed;
     xmlFree(text);
     return value;
+}
+
+static void load_keyboard_artwork(KgKeyboard *keyboard, const char *map_path)
+{
+    char *directory = g_path_get_dirname(map_path);
+    const char *filenames[] = {
+        "img_keboard_demo.png", "img_keboard_normal.png", NULL
+    };
+    for (guint i = 0; filenames[i] && !keyboard->background; ++i) {
+        char *image_path = g_build_filename(directory, filenames[i], NULL);
+        cairo_surface_t *candidate = cairo_image_surface_create_from_png(image_path);
+        if (cairo_surface_status(candidate) == CAIRO_STATUS_SUCCESS &&
+            cairo_image_surface_get_width(candidate) == (int)KEYBOARD_CANVAS_WIDTH &&
+            cairo_image_surface_get_height(candidate) == (int)KEYBOARD_CANVAS_HEIGHT) {
+            keyboard->background = candidate;
+        } else {
+            if (cairo_surface_status(candidate) != CAIRO_STATUS_SUCCESS)
+                g_debug("Could not load keyboard artwork %s: %s", image_path,
+                        cairo_status_to_string(cairo_surface_status(candidate)));
+            cairo_surface_destroy(candidate);
+        }
+        g_free(image_path);
+    }
+    g_free(directory);
 }
 
 bool kg_keyboard_load(KgKeyboard *keyboard, const char *path, GError **error)
@@ -66,32 +94,31 @@ bool kg_keyboard_load(KgKeyboard *keyboard, const char *path, GError **error)
         g_ptr_array_add(keyboard->keys, key);
     }
     xmlFreeDoc(doc);
-    return keyboard->keys->len > 0;
+    if (keyboard->keys->len == 0) return false;
+
+    /* The vendor coordinates are relative to the original 600x291 bitmap.
+     * Keep that coordinate space and use the exact bundled art as the canvas. */
+    load_keyboard_artwork(keyboard, path);
+    if (!keyboard->background)
+        g_warning("Original keyboard artwork is missing; using the generic fallback renderer.");
+    return true;
 }
 
-static gboolean key_draw(GtkWidget *widget, cairo_t *cr, gpointer user_data)
+static void draw_fallback_keyboard(cairo_t *cr, KgKeyboard *keyboard)
 {
-    KgKeyboard *keyboard = user_data;
-    GtkAllocation allocation;
-    gtk_widget_get_allocation(widget, &allocation);
-    double sx = allocation.width / 600.0;
-    double sy = allocation.height / 291.0;
-    cairo_scale(cr, sx, sy);
-    cairo_set_line_width(cr, 0.8 / MIN(sx, sy));
+    cairo_set_source_rgb(cr, 0.10, 0.12, 0.15);
+    cairo_paint(cr);
+    cairo_select_font_face(cr, "Sans", CAIRO_FONT_SLANT_NORMAL, CAIRO_FONT_WEIGHT_NORMAL);
+    cairo_set_font_size(cr, 8.5);
     for (guint i = 0; i < keyboard->keys->len; ++i) {
         KgKey *key = g_ptr_array_index(keyboard->keys, i);
-        gboolean selected = keyboard->selected_vk == key->vk &&
-            keyboard->selected_usage == key->usage &&
-            g_strcmp0(keyboard->selected_name, key->name) == 0;
-        cairo_set_source_rgb(cr, selected ? 0.22 : 0.15,
-                            selected ? 0.48 : 0.17, selected ? 0.75 : 0.20);
+        cairo_set_source_rgb(cr, 0.15, 0.17, 0.20);
         cairo_rectangle(cr, key->x, key->y, key->width, key->height);
         cairo_fill_preserve(cr);
         cairo_set_source_rgb(cr, 0.55, 0.58, 0.62);
+        cairo_set_line_width(cr, 0.8);
         cairo_stroke(cr);
         cairo_set_source_rgb(cr, 0.92, 0.93, 0.95);
-        cairo_select_font_face(cr, "Sans", CAIRO_FONT_SLANT_NORMAL, CAIRO_FONT_WEIGHT_NORMAL);
-        cairo_set_font_size(cr, 8.5);
         cairo_text_extents_t ext;
         cairo_text_extents(cr, key->name, &ext);
         double tx = key->x + (key->width - ext.width) / 2.0 - ext.x_bearing;
@@ -99,14 +126,64 @@ static gboolean key_draw(GtkWidget *widget, cairo_t *cr, gpointer user_data)
         cairo_move_to(cr, tx, ty);
         cairo_show_text(cr, key->name);
     }
+}
+
+static gboolean key_draw(GtkWidget *widget, cairo_t *cr, gpointer user_data)
+{
+    KgKeyboard *keyboard = user_data;
+    GtkAllocation allocation;
+    gtk_widget_get_allocation(widget, &allocation);
+    double scale = MIN(allocation.width / KEYBOARD_CANVAS_WIDTH,
+                       allocation.height / KEYBOARD_CANVAS_HEIGHT);
+    double offset_x = (allocation.width - KEYBOARD_CANVAS_WIDTH * scale) / 2.0;
+    double offset_y = (allocation.height - KEYBOARD_CANVAS_HEIGHT * scale) / 2.0;
+
+    cairo_save(cr);
+    cairo_translate(cr, offset_x, offset_y);
+    cairo_scale(cr, scale, scale);
+    if (keyboard->background) {
+        cairo_set_source_surface(cr, keyboard->background, 0, 0);
+        cairo_paint(cr);
+    } else {
+        draw_fallback_keyboard(cr, keyboard);
+    }
+
+    /* Only selected keys are painted over the artwork; labels, legends,
+     * lighting zones and keycap silhouettes remain those of the vendor art. */
+    if (keyboard->selected_name) {
+        for (guint i = 0; i < keyboard->keys->len; ++i) {
+            KgKey *key = g_ptr_array_index(keyboard->keys, i);
+            gboolean selected = keyboard->selected_vk == key->vk &&
+                keyboard->selected_usage == key->usage &&
+                g_strcmp0(keyboard->selected_name, key->name) == 0;
+            if (!selected) continue;
+            cairo_set_source_rgba(cr, 0.12, 0.63, 1.0, 0.38);
+            cairo_rectangle(cr, key->x, key->y, key->width, key->height);
+            cairo_fill_preserve(cr);
+            cairo_set_source_rgba(cr, 0.72, 0.90, 1.0, 0.95);
+            cairo_set_line_width(cr, 1.6);
+            cairo_stroke(cr);
+            break;
+        }
+    }
+    cairo_restore(cr);
     return FALSE;
 }
 
 static gboolean key_press(GtkWidget *widget, GdkEventButton *event, gpointer user_data)
 {
     KgKeyboard *keyboard = user_data;
-    double x = event->x * 600.0 / gtk_widget_get_allocated_width(widget);
-    double y = event->y * 291.0 / gtk_widget_get_allocated_height(widget);
+    int width = gtk_widget_get_allocated_width(widget);
+    int height = gtk_widget_get_allocated_height(widget);
+    if (width <= 0 || height <= 0) return FALSE;
+    double scale = MIN(width / KEYBOARD_CANVAS_WIDTH, height / KEYBOARD_CANVAS_HEIGHT);
+    double offset_x = (width - KEYBOARD_CANVAS_WIDTH * scale) / 2.0;
+    double offset_y = (height - KEYBOARD_CANVAS_HEIGHT * scale) / 2.0;
+    double x = (event->x - offset_x) / scale;
+    double y = (event->y - offset_y) / scale;
+    if (x < 0 || y < 0 || x >= KEYBOARD_CANVAS_WIDTH || y >= KEYBOARD_CANVAS_HEIGHT)
+        return FALSE;
+
     for (guint i = 0; i < keyboard->keys->len; ++i) {
         KgKey *key = g_ptr_array_index(keyboard->keys, i);
         if (x >= key->x && x <= key->x + key->width &&
