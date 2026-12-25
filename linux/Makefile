@@ -11,12 +11,19 @@ LDLIBS += $(shell $(PKG_CONFIG) --libs $(PKGS))
 SOURCES = src/main.c src/device.c src/profile.c src/keyboard.c
 OBJECTS = $(SOURCES:.c=.o)
 TARGET = marvo-kg901
+DATA_DIR_STAMP = .data-dir-$(subst /,_,$(DATADIR))
 
 .PHONY: all clean install uninstall test check-deps
 all: $(TARGET)
 
 check-deps:
 	@$(PKG_CONFIG) --exists $(PKGS) || { echo "Missing development dependencies. Install libgtk-3-dev libhidapi-dev libxml2-dev pkg-config." >&2; exit 1; }
+
+$(DATA_DIR_STAMP):
+\trm -f .data-dir-*
+\ttouch $@
+
+$(OBJECTS): $(DATA_DIR_STAMP)
 
 $(TARGET): check-deps $(OBJECTS)
 	$(CC) $(LDFLAGS) -o $@ $(OBJECTS) $(LDLIBS)
@@ -40,4 +47,4 @@ uninstall:
 	rm -f $(DESTDIR)/etc/udev/rules.d/70-marvo-kg901.rules
 
 clean:
-	rm -f $(OBJECTS) $(TARGET)
+	rm -f $(OBJECTS) $(TARGET) .data-dir-*
