@@ -626,8 +626,13 @@ int main(int argc, char **argv)
         char *map = kg_data_path("positions.xml");
         GError *error = NULL;
         gboolean ok = kg_keyboard_load(&keyboard, map, &error) && kg_profile_load(&profile, &error);
-        ok = ok && profile.led_count == 22 && profile.record_assignments->len == 6 && profile.side_count == 12;\n        ok = ok && panel_effect_page(0) == 2 && panel_effect_page(1) == 2;\n        ok = ok && panel_effect_page(2) == 1 && panel_effect_page(3) == 1;\n        ok = ok && panel_effect_page(4) == 0 && panel_effect_page(7) == 0;\n        ok = ok && panel_effect_page(8) == 1 && panel_effect_page(20) == 1;\n        ok = ok && panel_effect_page(21) == 3;
-        if (ok) g_print("Validated %u visible keyboard keys, %u macro groups, %u recorded key assignments, %d Panel LED entries and %d side-light entries.\n",
+        ok = ok && profile.led_count == 22 && profile.record_assignments->len == 6 && profile.side_count == 12;
+        ok = ok && panel_effect_page(0) == 2 && panel_effect_page(1) == 2;
+        ok = ok && panel_effect_page(2) == 1 && panel_effect_page(3) == 1;
+        ok = ok && panel_effect_page(4) == 0 && panel_effect_page(7) == 0;
+        ok = ok && panel_effect_page(8) == 1 && panel_effect_page(20) == 1;
+        ok = ok && panel_effect_page(21) == 3;
+        if (ok) g_print("Validated %u visible keyboard keys, %u macro groups, %u recorded assignments, %d Panel LED effects, %d Side LED effects and all Panel LED control layouts.\n",
                         keyboard.keys->len, profile.macro_groups->len, profile.record_assignments->len, profile.led_count, profile.side_count);
         else g_printerr("Data validation failed: %s\n", error ? error->message : "unknown error");
         g_clear_error(&error);
