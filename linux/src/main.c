@@ -9,23 +9,44 @@
 
 typedef struct {
     GtkWidget *window, *status_label, *device_combo, *effect_combo;
-    GtkWidget *speed_spin, *brightness_spin, *direction_combo, *selection_check;
+    GtkWidget *speed_spin, *brightness_spin, *direction_combo, *loader_combo;
+    GtkWidget *speed_row, *brightness_row, *direction_row, *loader_row;
     GtkWidget *hardware_write_check, *group_combo, *macro_code_spin;
-    GtkWidget *side_spin[12];
+    GtkWidget *side_effect_combo, *side_brightness_spin;
     GtkWidget *macro_state_combo, *macro_delay_spin, *macro_name_entry, *macro_tree;
     GtkListStore *macro_store;
     GPtrArray *device_infos;
     KgDevice device;
     KgProfile profile;
     KgKeyboard keyboard;
-    gboolean changing_effect;
+    gboolean changing_effect, changing_side_effect;
 } KgApp;
 
 enum { COL_KEY_NAME, COL_KEY_CODE, COL_KEY_STATE, COL_KEY_DELAY, N_COLUMNS };
-static const char *direction_labels[] = {
-    "Default", "Forward (vendor value 1)", "Reverse (vendor value 2)",
-    "Alternate (vendor value 3)"
+
+static const char *side_effect_names[12] = {
+    "Brilliant and brilliant", "Spectral Cycle", "Color breathing",
+    "Red Fixed_on", "Green Fixed_on", "Blue Fixed_on", "Yellow Fixed_on",
+    "Violet Fixed_on", "Indigo Fixed_on", "White Fixed_on",
+    "Mixed color Fixed_on", "Lighting off"
 };
+
+/* Recovered from ShinetekTools.exe at 0x41f538. This is a dispatch
+ * selector, not the tab index: selector 0->brightness-only page 2,
+ * 1->speed/brightness page 1, 2->speed/brightness/direction page 0,
+ * and 3->Custom Button loader page 3. */
+static const unsigned char panel_effect_layout[22] = {
+    0, 0, 1, 1, 2, 2, 2, 2, 1, 1, 1,
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3
+};
+
+static unsigned panel_effect_page(unsigned effect)
+{
+    static const unsigned dispatch_to_page[4] = { 2, 1, 0, 3 };
+    unsigned selector = effect < G_N_ELEMENTS(panel_effect_layout)
+        ? panel_effect_layout[effect] : 1;
+    return dispatch_to_page[selector];
+}
 
 static void app_set_status(KgApp *app, const char *message)
 {
@@ -123,18 +144,28 @@ static unsigned active_effect(KgApp *app)
 
 static void load_effect_controls(KgApp *app)
 {
-    KgLedSetting *s = &app->profile.led[active_effect(app)];
+    unsigned effect = active_effect(app);
+    unsigned page = panel_effect_page(effect);
+    KgLedSetting *s = &app->profile.led[effect];
+    app->profile.selected_effect = (int)effect;
     app->changing_effect = TRUE;
+
+    gtk_widget_set_visible(app->speed_row, page == 0 || page == 1);
+    gtk_widget_set_visible(app->brightness_row, TRUE);
+    gtk_widget_set_visible(app->direction_row, page == 0);
+    gtk_widget_set_visible(app->loader_row, page == 3);
+
     gtk_spin_button_set_value(GTK_SPIN_BUTTON(app->speed_spin), s->speed);
     gtk_spin_button_set_value(GTK_SPIN_BUTTON(app->brightness_spin), s->brightness);
-    gtk_combo_box_set_active(GTK_COMBO_BOX(app->direction_combo), s->direction);
-    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(app->selection_check), s->selection != 0);
+    gtk_combo_box_set_active(GTK_COMBO_BOX(app->direction_combo), s->direction == 0 ? 0 : 1);
+    gtk_combo_box_set_active(GTK_COMBO_BOX(app->loader_combo), CLAMP(s->selection, 0, 1));
     app->changing_effect = FALSE;
 }
 
 static void on_effect_changed(GtkComboBox *combo, gpointer data)
 {
-    (void)combo; load_effect_controls(data);
+    (void)combo;
+    load_effect_controls(data);
 }
 
 static void on_led_changed(GtkWidget *widget, gpointer data)
@@ -142,11 +173,17 @@ static void on_led_changed(GtkWidget *widget, gpointer data)
     (void)widget;
     KgApp *app = data;
     if (app->changing_effect) return;
-    KgLedSetting *s = &app->profile.led[active_effect(app)];
-    s->speed = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(app->speed_spin));
+
+    unsigned effect = active_effect(app);
+    unsigned page = panel_effect_page(effect);
+    KgLedSetting *s = &app->profile.led[effect];
+    if (page == 0 || page == 1)
+        s->speed = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(app->speed_spin));
     s->brightness = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(app->brightness_spin));
-    s->direction = MAX(0, gtk_combo_box_get_active(GTK_COMBO_BOX(app->direction_combo)));
-    s->selection = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(app->selection_check)) ? 1 : 0;
+    if (page == 0)
+        s->direction = MAX(0, gtk_combo_box_get_active(GTK_COMBO_BOX(app->direction_combo)));
+    if (page == 3)
+        s->selection = MAX(0, gtk_combo_box_get_active(GTK_COMBO_BOX(app->loader_combo)));
 }
 
 static void on_apply_led(GtkButton *button, gpointer data)
@@ -337,46 +374,69 @@ static GtkWidget *build_lighting_page(KgApp *app)
     gtk_grid_set_row_spacing(GTK_GRID(grid), 10);
     gtk_grid_set_column_spacing(GTK_GRID(grid), 12);
     gtk_container_set_border_width(GTK_CONTAINER(grid), 12);
+
     app->effect_combo = gtk_combo_box_text_new();
     for (unsigned i = 0; i < 22; ++i)
         gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(app->effect_combo), kg_effect_name(i));
+
     app->speed_spin = gtk_spin_button_new_with_range(0, 2, 1);
     app->brightness_spin = gtk_spin_button_new_with_range(0, 5, 1);
     app->direction_combo = gtk_combo_box_text_new();
-    for (guint i = 0; i < G_N_ELEMENTS(direction_labels); ++i)
-        gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(app->direction_combo), direction_labels[i]);
-    app->selection_check = gtk_check_button_new_with_label("Selection / custom flag");
+    gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(app->direction_combo), "Left");
+    gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(app->direction_combo), "Right");
+    app->loader_combo = gtk_combo_box_text_new();
+    gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(app->loader_combo), "M1");
+    gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(app->loader_combo), "M2");
+
+    app->speed_row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
+    gtk_box_pack_start(GTK_BOX(app->speed_row), make_label("Speed (0–2)"), FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(app->speed_row), app->speed_spin, FALSE, FALSE, 0);
+    app->brightness_row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
+    gtk_box_pack_start(GTK_BOX(app->brightness_row), make_label("Brightness (0–5)"), FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(app->brightness_row), app->brightness_spin, FALSE, FALSE, 0);
+    app->direction_row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
+    gtk_box_pack_start(GTK_BOX(app->direction_row), make_label("Direction"), FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(app->direction_row), app->direction_combo, FALSE, FALSE, 0);
+    app->loader_row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
+    gtk_box_pack_start(GTK_BOX(app->loader_row), make_label("Loader"), FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(app->loader_row), app->loader_combo, FALSE, FALSE, 0);
+
+    gtk_grid_attach(GTK_GRID(grid), make_label("Color effects"), 0, 0, 1, 1);
+    gtk_grid_attach(GTK_GRID(grid), app->effect_combo, 1, 0, 2, 1);
+    gtk_grid_attach(GTK_GRID(grid), app->speed_row, 0, 1, 3, 1);
+    gtk_grid_attach(GTK_GRID(grid), app->brightness_row, 0, 2, 3, 1);
+    gtk_grid_attach(GTK_GRID(grid), app->direction_row, 0, 3, 3, 1);
+    gtk_grid_attach(GTK_GRID(grid), app->loader_row, 0, 4, 3, 1);
+
     app->hardware_write_check = gtk_check_button_new_with_label("Enable experimental hardware writes (8-byte feature reports)");
     gtk_widget_set_tooltip_text(app->hardware_write_check,
         "Off by default. Enables command 0xFF for Panel LED updates. Do not enable while another tool controls the keyboard.");
-    gtk_grid_attach(GTK_GRID(grid), make_label("Lighting effect"), 0, 0, 1, 1);
-    gtk_grid_attach(GTK_GRID(grid), app->effect_combo, 1, 0, 2, 1);
-    gtk_grid_attach(GTK_GRID(grid), make_label("Speed (0–2)"), 0, 1, 1, 1);
-    gtk_grid_attach(GTK_GRID(grid), app->speed_spin, 1, 1, 1, 1);
-    gtk_grid_attach(GTK_GRID(grid), make_label("Brightness (0–5)"), 0, 2, 1, 1);
-    gtk_grid_attach(GTK_GRID(grid), app->brightness_spin, 1, 2, 1, 1);
-    gtk_grid_attach(GTK_GRID(grid), make_label("Direction"), 0, 3, 1, 1);
-    gtk_grid_attach(GTK_GRID(grid), app->direction_combo, 1, 3, 2, 1);
-    gtk_grid_attach(GTK_GRID(grid), app->selection_check, 1, 4, 2, 1);
     gtk_grid_attach(GTK_GRID(grid), app->hardware_write_check, 0, 5, 3, 1);
+
     GtkWidget *buttons = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
     GtkWidget *apply = gtk_button_new_with_label("Apply to keyboard");
     GtkWidget *save = gtk_button_new_with_label("Save profile");
     gtk_box_pack_start(GTK_BOX(buttons), apply, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(buttons), save, FALSE, FALSE, 0);
     gtk_grid_attach(GTK_GRID(grid), buttons, 1, 6, 2, 1);
-    GtkWidget *warning = gtk_label_new("The 07 FF effect packet is reconstructed from the vendor binary. Unmapped commands (macro upload, factory reset, side LED and per-key RGB) are deliberately not sent.");
+
+    GtkWidget *warning = gtk_label_new(
+        "The 07 FF effect packet is reconstructed from the vendor binary. "
+        "Hardware writes remain experimental and are not yet verified on a physical KG-901.");
     gtk_label_set_line_wrap(GTK_LABEL(warning), TRUE);
     gtk_widget_set_halign(warning, GTK_ALIGN_START);
     gtk_grid_attach(GTK_GRID(grid), warning, 0, 7, 3, 1);
+
     g_signal_connect(app->effect_combo, "changed", G_CALLBACK(on_effect_changed), app);
     g_signal_connect(app->speed_spin, "value-changed", G_CALLBACK(on_led_changed), app);
     g_signal_connect(app->brightness_spin, "value-changed", G_CALLBACK(on_led_changed), app);
     g_signal_connect(app->direction_combo, "changed", G_CALLBACK(on_led_changed), app);
-    g_signal_connect(app->selection_check, "toggled", G_CALLBACK(on_led_changed), app);
+    g_signal_connect(app->loader_combo, "changed", G_CALLBACK(on_led_changed), app);
     g_signal_connect(apply, "clicked", G_CALLBACK(on_apply_led), app);
     g_signal_connect(save, "clicked", G_CALLBACK(on_save_led), app);
-    gtk_combo_box_set_active(GTK_COMBO_BOX(app->effect_combo), 0);
+
+    gtk_combo_box_set_active(GTK_COMBO_BOX(app->effect_combo),
+                             CLAMP(app->profile.selected_effect, 0, 21));
     load_effect_controls(app);
     return grid;
 }
@@ -442,47 +502,88 @@ static GtkWidget *build_macro_page(KgApp *app)
     return outer;
 }
 
+static void load_side_effect_controls(KgApp *app)
+{
+    int index = CLAMP(gtk_combo_box_get_active(GTK_COMBO_BOX(app->side_effect_combo)), 0, 11);
+    app->changing_side_effect = TRUE;
+    app->profile.side_selected = index;
+    gtk_spin_button_set_value(GTK_SPIN_BUTTON(app->side_brightness_spin),
+                              app->profile.side_brightness[index]);
+    app->changing_side_effect = FALSE;
+}
+
+static void on_side_effect_changed(GtkComboBox *combo, gpointer data)
+{
+    (void)combo;
+    load_side_effect_controls(data);
+}
+
+static void on_side_brightness_changed(GtkSpinButton *spin, gpointer data)
+{
+    KgApp *app = data;
+    if (app->changing_side_effect) return;
+    int index = CLAMP(gtk_combo_box_get_active(GTK_COMBO_BOX(app->side_effect_combo)), 0, 11);
+    app->profile.side_selected = index;
+    app->profile.side_brightness[index] = gtk_spin_button_get_value_as_int(spin);
+}
+
 static void on_save_side_model(GtkButton *button, gpointer data)
 {
     (void)button;
     KgApp *app = data;
-    for (int i = 0; i < 12; ++i)
-        app->profile.side_brightness[i] = gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(app->side_spin[i]));
+    int index = CLAMP(gtk_combo_box_get_active(GTK_COMBO_BOX(app->side_effect_combo)), 0, 11);
+    app->profile.side_selected = index;
+    app->profile.side_brightness[index] =
+        gtk_spin_button_get_value_as_int(GTK_SPIN_BUTTON(app->side_brightness_spin));
     GError *error = NULL;
     if (!kg_profile_save_side_model(&app->profile, &error)) {
         app_set_status(app, error ? error->message : "Could not save side-light profile.");
         g_clear_error(&error);
         return;
     }
-    app_set_status(app, "12-channel side-light profile saved locally. No device command is mapped yet.");
+    app_set_status(app, "Side LED effect profile saved locally. No device-side command is mapped yet.");
 }
 
 static GtkWidget *build_side_page(KgApp *app)
 {
-    GtkWidget *outer = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
+    GtkWidget *outer = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
     gtk_container_set_border_width(GTK_CONTAINER(outer), 12);
-    gtk_box_pack_start(GTK_BOX(outer), make_label("Side-light profile (12 vendor channels)"), FALSE, FALSE, 0);
-    GtkWidget *grid = gtk_grid_new();
-    gtk_grid_set_row_spacing(GTK_GRID(grid), 8);
-    gtk_grid_set_column_spacing(GTK_GRID(grid), 12);
-    for (int i = 0; i < 12; ++i) {
-        char *label = g_strdup_printf("Channel %02d", i + 1);
-        GtkWidget *spin = gtk_spin_button_new_with_range(0, 255, 1);
-        gtk_spin_button_set_value(GTK_SPIN_BUTTON(spin), app->profile.side_brightness[i]);
-        app->side_spin[i] = spin;
-        gtk_grid_attach(GTK_GRID(grid), make_label(label), (i % 3) * 2, i / 3, 1, 1);
-        gtk_grid_attach(GTK_GRID(grid), spin, (i % 3) * 2 + 1, i / 3, 1, 1);
-        g_free(label);
-    }
-    gtk_box_pack_start(GTK_BOX(outer), grid, FALSE, FALSE, 0);
+    app->side_effect_combo = gtk_combo_box_text_new();
+    for (unsigned i = 0; i < G_N_ELEMENTS(side_effect_names); ++i)
+        gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(app->side_effect_combo), side_effect_names[i]);
+
+    GtkWidget *effect_row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
+    gtk_box_pack_start(GTK_BOX(effect_row), make_label("Color effects"), FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(effect_row), app->side_effect_combo, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(outer), effect_row, FALSE, FALSE, 0);
+
+    GtkWidget *brightness_row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 12);
+    gtk_box_pack_start(GTK_BOX(brightness_row), make_label("Brightness (0–7)"), FALSE, FALSE, 0);
+    app->side_brightness_spin = gtk_spin_button_new_with_range(0, 7, 1);
+    gtk_box_pack_start(GTK_BOX(brightness_row), app->side_brightness_spin, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(outer), brightness_row, FALSE, FALSE, 0);
+
     GtkWidget *save = gtk_button_new_with_label("Save side-light XML");
     gtk_widget_set_halign(save, GTK_ALIGN_START);
     gtk_box_pack_start(GTK_BOX(outer), save, FALSE, FALSE, 0);
-    GtkWidget *note = gtk_label_new("Values are read from the original sidemodel.xml (including 4 and 7). The 12 channels can be edited and saved locally. The side-light HID command remains unknown, so this page does not send anything to the keyboard.");
+
+    GtkWidget *note = gtk_label_new(
+        "These are the 12 original Side LED effects from dlg_main.xml. "
+        "Brightness is stored per effect in sidemodel.xml (0–7). "
+        "The vendor UI marks this page hidden; its hardware command is not yet decoded, "
+        "so changes are saved locally only.");
     gtk_label_set_line_wrap(GTK_LABEL(note), TRUE);
     gtk_widget_set_halign(note, GTK_ALIGN_START);
     gtk_box_pack_start(GTK_BOX(outer), note, FALSE, FALSE, 0);
+
+    g_signal_connect(app->side_effect_combo, "changed", G_CALLBACK(on_side_effect_changed), app);
+    g_signal_connect(app->side_brightness_spin, "value-changed",
+                     G_CALLBACK(on_side_brightness_changed), app);
     g_signal_connect(save, "clicked", G_CALLBACK(on_save_side_model), app);
+
+    gtk_combo_box_set_active(GTK_COMBO_BOX(app->side_effect_combo),
+                             CLAMP(app->profile.side_selected, 0, 11));
+    load_side_effect_controls(app);
     return outer;
 }
 
