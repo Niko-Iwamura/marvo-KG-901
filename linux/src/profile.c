@@ -32,6 +32,16 @@ static void macro_group_free(gpointer p)
     g_free(group);
 }
 
+static void record_assignment_free(gpointer p)
+{
+    KgRecordAssignment *record = p;
+    if (!record) return;
+    g_free(record->name);
+    g_free(record->group);
+    if (record->events) g_ptr_array_unref(record->events);
+    g_free(record);
+}
+
 const char *kg_data_dir(void)
 {
     const char *env = g_getenv("MARVO_KG901_DATA_DIR");
@@ -61,6 +71,10 @@ void kg_profile_init(KgProfile *profile)
 {
     memset(profile, 0, sizeof(*profile));
     profile->macro_groups = g_ptr_array_new_with_free_func(macro_group_free);
+    profile->record_assignments = g_ptr_array_new_with_free_func(record_assignment_free);
+    profile->selected_effect = 11;
+    profile->side_selected = 0;
+    for (int i = 0; i < 12; ++i) profile->side_brightness[i] = 5;
     profile->repeat = 1;
     for (int i = 0; i < 22; ++i) {
         profile->led[i].speed = 1;
@@ -73,7 +87,9 @@ void kg_profile_init(KgProfile *profile)
 void kg_profile_clear(KgProfile *profile)
 {
     if (profile->macro_groups) g_ptr_array_unref(profile->macro_groups);
+    if (profile->record_assignments) g_ptr_array_unref(profile->record_assignments);
     profile->macro_groups = NULL;
+    profile->record_assignments = NULL;
 }
 
 static int prop_int(xmlNode *node, const char *name, int fallback)
@@ -174,6 +190,60 @@ static void load_macro_groups(KgProfile *profile)
     }
 }
 
+static void load_record_assignments(KgProfile *profile)
+{
+    char *user = kg_user_path("record.xml");
+    char *source = g_file_test(user, G_FILE_TEST_EXISTS) ? g_strdup(user) : kg_data_path("record-default.xml");
+    GError *error = NULL;
+    xmlDoc *doc = read_wrapped_vendor_xml(source, &error);
+    if (doc) {
+        xmlNode *root = xmlDocGetRootElement(doc);
+        for (xmlNode *node = root ? root->children : NULL; node; node = node->next) {
+            if (node->type != XML_ELEMENT_NODE || xmlStrcmp(node->name, BAD_CAST "record") != 0) continue;
+            KgRecordAssignment *record = g_new0(KgRecordAssignment, 1);
+            record->target_code = prop_int(node, "code", 0);
+            record->type = prop_int(node, "type", 3);
+            record->repeat = prop_int(node, "repeat", 0);
+            record->name = prop_string(node, "name", "");
+            record->group = prop_string(node, "group", "");
+            record->events = g_ptr_array_new_with_free_func(kg_macro_event_free);
+            for (xmlNode *en = node->children; en; en = en->next) {
+                if (en->type != XML_ELEMENT_NODE || xmlStrcmp(en->name, BAD_CAST "item") != 0) continue;
+                KgMacroEvent *event = g_new0(KgMacroEvent, 1);
+                event->code = prop_int(en, "code", 0);
+                event->state = prop_int(en, "state", 0);
+                event->delay_ms = prop_int(en, "delay", 0);
+                event->name = prop_string(en, "name", "");
+                g_ptr_array_add(record->events, event);
+            }
+            g_ptr_array_add(profile->record_assignments, record);
+        }
+        xmlFreeDoc(doc);
+    }
+    g_clear_error(&error);
+    g_free(source);
+    g_free(user);
+}
+
+static void load_side_model(KgProfile *profile)
+{
+    char *user = kg_user_path("sidemodel.xml");
+    char *source = g_file_test(user, G_FILE_TEST_EXISTS) ? g_strdup(user) : kg_data_path("sidemodel-default.xml");
+    xmlDoc *doc = xmlReadFile(source, NULL, XML_PARSE_NONET | XML_PARSE_NOERROR | XML_PARSE_NOWARNING);
+    if (doc) {
+        xmlNode *root = xmlDocGetRootElement(doc);
+        profile->side_selected = prop_int(root, "sel", 0);
+        int index = 0;
+        for (xmlNode *node = root ? root->children : NULL; node && index < 12; node = node->next) {
+            if (node->type != XML_ELEMENT_NODE || xmlStrcmp(node->name, BAD_CAST "item") != 0) continue;
+            profile->side_brightness[index++] = CLAMP(prop_int(node, "brightness", 5), 0, 255);
+        }
+        xmlFreeDoc(doc);
+    }
+    g_free(source);
+    g_free(user);
+}
+
 bool kg_profile_load(KgProfile *profile, GError **error)
 {
     char *user_led = kg_user_path("ledeffect.xml");
@@ -191,11 +261,15 @@ bool kg_profile_load(KgProfile *profile, GError **error)
             profile->led[index].selection = CLAMP(prop_int(node, "selection", 0), 0, 1);
             ++index;
         }
+        xmlChar *selected = xmlGetProp(root, BAD_CAST "sel");
+        if (selected) { profile->selected_effect = CLAMP(atoi((const char *)selected), 0, 21); xmlFree(selected); }
         xmlFreeDoc(doc);
     }
     g_free(source);
     g_free(user_led);
     load_macro_groups(profile);
+    load_record_assignments(profile);
+    load_side_model(profile);
     (void)error;
     return true;
 }
@@ -244,6 +318,33 @@ bool kg_profile_save_macros(KgProfile *profile, GError **error)
     bool ok = g_file_set_contents(path, xml->str, xml->len, error);
     g_free(path);
     g_string_free(xml, TRUE);
+    return ok;
+}
+
+bool kg_profile_save_records(KgProfile *profile, GError **error)
+{
+    GString *xml = g_string_new("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n");
+    for (guint i = 0; i < profile->record_assignments->len; ++i) {
+        KgRecordAssignment *record = g_ptr_array_index(profile->record_assignments, i);
+        char *name = g_markup_escape_text(record->name ? record->name : "", -1);
+        char *group = g_markup_escape_text(record->group ? record->group : "", -1);
+        g_string_append_printf(xml, "<record code=\"%d\" type=\"%d\" repeat=\"%d\" name=\"%s\" group=\"%s\">\\n",
+            CLAMP(record->target_code, 0, 65535), CLAMP(record->type, 0, 255),
+            CLAMP(record->repeat, 0, 65535), name, group);
+        g_free(name); g_free(group);
+        for (guint j = 0; j < record->events->len; ++j) {
+            KgMacroEvent *event = g_ptr_array_index(record->events, j);
+            char *ename = g_markup_escape_text(event->name ? event->name : "", -1);
+            g_string_append_printf(xml, "  <item code=\"%d\" state=\"%d\" delay=\"%d\" name=\"%s\" />\\n",
+                CLAMP(event->code, 0, 65535), CLAMP(event->state, 0, 1),
+                CLAMP(event->delay_ms, 0, 60000), ename);
+            g_free(ename);
+        }
+        g_string_append(xml, "</record>\\n");
+    }
+    char *path = kg_user_path("record.xml");
+    bool ok = g_file_set_contents(path, xml->str, xml->len, error);
+    g_free(path); g_string_free(xml, TRUE);
     return ok;
 }
 
