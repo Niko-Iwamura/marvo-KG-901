@@ -2,7 +2,7 @@
 
 #include <libxml/parser.h>
 #include <libxml/tree.h>
-#include <stdlib.h>
+#include <errno.h>\n#include <stdlib.h>
 #include <string.h>
 
 static const char *effect_names[22] = {
@@ -81,8 +81,11 @@ static int prop_int(xmlNode *node, const char *name, int fallback)
     xmlChar *value = xmlGetProp(node, BAD_CAST name);
     if (!value) return fallback;
     char *end = NULL;
-    long parsed = strtol((const char *)value, &end, 10);
-    int result = (end && *end == '\0' && parsed >= -32768 && parsed <= 32767) ? (int)parsed : fallback;
+    errno = 0;
+    long long parsed = g_ascii_strtoll((const char *)value, &end, 10);
+    gboolean valid = end != (char *)value && end && *end == '\\0' &&
+                     errno != ERANGE && parsed >= G_MININT && parsed <= G_MAXINT;
+    int result = valid ? (int)parsed : fallback;
     xmlFree(value);
     return result;
 }
@@ -231,7 +234,7 @@ bool kg_profile_save_macros(KgProfile *profile, GError **error)
             char *ename = g_markup_escape_text(event->name ? event->name : "", -1);
             g_string_append_printf(xml,
                 "    <item code=\"%d\" state=\"%d\" delay=\"%d\" name=\"%s\" />\n",
-                MAX(0, event->code), CLAMP(event->state, 0, 1), MAX(0, event->delay_ms), ename);
+                CLAMP(event->code, 0, 65535), CLAMP(event->state, 0, 1), CLAMP(event->delay_ms, 0, 60000), ename);
             g_free(ename);
         }
         g_string_append(xml, "  </group>\n");
