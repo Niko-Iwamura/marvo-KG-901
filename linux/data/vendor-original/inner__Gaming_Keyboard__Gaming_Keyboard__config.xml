@@ -1,0 +1,39 @@
+﻿<local language="en"/>
+<usb vid="1a2c" pid="99f4" interface="1" subdevice="7"/>
+
+<funkey>
+    <!--<key name="Media Sel" code="181"/>-->
+    <key name="Volume-" code="174" />
+    <key name="Volume+" code="175" />
+    <key name="Mute" code="173" />
+    <key name="Prev Track" code="177" />
+    <key name="Play/Pause" code="179" />
+    <key name="Next Track" code="176" />
+    <key name="Email" code="10002" path="mailto:"/>
+    <key name="Web/Home" code="172" />
+    <key name="Calculator" code="10000" path="calc.exe" />
+    <key name="www back" code="166" />
+    <key name="www forward" code="167" />
+    <key name="www stop" code="169" />
+    <key name="www refresh" code="168" />
+    <key name="www search" code="170" />
+    <key name="Favorite" code="171" />
+    <key name="My PC" code="10001" path="Explorer.exe" argm="::{20D04FE0-3AEA-1069-A2D8-08002B30309D}"/>
+</funkey>
+
+<combkey>
+<!--<key name="名称" code="虚拟键:延时, 虚拟键, 虚拟键:延时" info="备注"/>-->
+    <key name="Select All" code="162, 65" info="ctrl+a" />
+    <key name="Copy" code="162, 67" info="ctrl+c" />
+    <key name="Cut" code="162, 88" info="ctrl+x" />
+    <key name="Paste" code="162, 86" info="ctr+v" />
+    <key name="Undo" code="162, 90" info="ctrl+z" />
+    <key name="Save" code="162, 83" info="ctrl+s" />
+    <key name="Lock window" code="11111" info="win+l" />
+    <key name="Show desktop" code="91, 68" info="win+d" />
+    <key name="Switch window" code="164:200, 9" info="alt+tab" />
+    <key name="Minimize all window" code="91, 77" info="win+m" />
+    <key name="Minimize" code="164, 32:200, 78" info="alt+spacebar+n" />
+    <key name="Maxnimize" code="164, 32:200, 88" info="alt+spacebar+x" />
+    <key name="Close application" code="164, 115" info="alt+f4" />
+</combkey>

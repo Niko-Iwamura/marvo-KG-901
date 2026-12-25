@@ -1,0 +1,8 @@
+﻿<menuRoot itemHeight="38" iconPos="12" textOffset="18" itemSkin="skin_state_record_png" maxWidth="120" minWidth="120" margin="1,1,1,1">
+  <!--<menuItem id="1" >
+    <text align="center" size="120,38" valign="middle">Upgrade</text>
+  </menuItem>-->
+  <menuItem id="6" >
+    <text align="center" size="120,38" valign="middle">Exit</text>
+  </menuItem>
+</menuRoot>

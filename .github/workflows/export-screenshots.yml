@@ -1,0 +1,31 @@
+name: Export main-branch screenshots for inspection
+
+on:
+  push:
+    branches: [linux-gtk3-port]
+    paths:
+      - ".github/workflows/export-screenshots.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Collect screenshot assets
+        run: |
+          mkdir -p /tmp/kg901-screenshots
+          cp dickhead_made_menu.jpg if-and-keyboard-layout.png if-and-keyboard-layout.kra /tmp/kg901-screenshots/
+          file /tmp/kg901-screenshots/*
+          sha256sum /tmp/kg901-screenshots/* | tee /tmp/kg901-screenshots/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kg901-main-screenshots
+          path: /tmp/kg901-screenshots/
+          if-no-files-found: error
+          retention-days: 14

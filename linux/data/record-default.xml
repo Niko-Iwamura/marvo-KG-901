@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<record code="301" type="3" repeat="0" name="Insert" group="Minimize all window">
+	<item code="91" state="1" delay="1" name="" />
+	<item code="77" state="1" delay="1" name="" />
+	<item code="91" state="0" delay="0" name="" />
+	<item code="77" state="0" delay="0" name="" />
+</record>
+<record code="292" type="3" repeat="0" name="Home" group="Maxnimize">
+	<item code="164" state="1" delay="1" name="" />
+	<item code="32" state="1" delay="201" name="" />
+	<item code="88" state="1" delay="1" name="" />
+	<item code="164" state="0" delay="0" name="" />
+	<item code="32" state="0" delay="200" name="" />
+	<item code="88" state="0" delay="0" name="" />
+</record>
+<record code="289" type="3" repeat="0" name="PageUp" group="Show desktop">
+	<item code="91" state="1" delay="1" name="" />
+	<item code="68" state="1" delay="1" name="" />
+	<item code="91" state="0" delay="0" name="" />
+	<item code="68" state="0" delay="0" name="" />
+</record>
+<record code="302" type="3" repeat="0" name="Del" group="Cut">
+	<item code="162" state="1" delay="1" name="" />
+	<item code="88" state="1" delay="1" name="" />
+	<item code="162" state="0" delay="0" name="" />
+	<item code="88" state="0" delay="0" name="" />
+</record>
+<record code="291" type="3" repeat="0" name="End" group="Copy">
+	<item code="162" state="1" delay="1" name="" />
+	<item code="67" state="1" delay="1" name="" />
+	<item code="162" state="0" delay="0" name="" />
+	<item code="67" state="0" delay="0" name="" />
+</record>
+<record code="290" type="3" repeat="0" name="PageDown" group="Paste">
+	<item code="162" state="1" delay="1" name="" />
+	<item code="86" state="1" delay="1" name="" />
+	<item code="162" state="0" delay="0" name="" />
+	<item code="86" state="0" delay="0" name="" />
+</record>

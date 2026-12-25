@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<config type="3" repeat="1" mode="0" delay="0" media="1" function="3" group="0" skcode="84" />
+<macro>
+    <group name="Group 0">
+        <item code="49" state="0" delay="164" name="1" />
+        <item code="49" state="1" delay="188" name="1" />
+        <item code="50" state="0" delay="108" name="2" />
+        <item code="50" state="1" delay="490" name="2" />
+        <item code="51" state="0" delay="75" name="3" />
+        <item code="51" state="1" delay="131" name="3" />
+        <item code="52" state="0" delay="90" name="4" />
+        <item code="52" state="1" delay="147" name="4" />
+        <item code="53" state="0" delay="83" name="5" />
+        <item code="53" state="1" delay="172" name="5" />
+        <item code="54" state="0" delay="100" name="6" />
+        <item code="54" state="1" delay="155" name="6" />
+        <item code="55" state="0" delay="133" name="7" />
+        <item code="55" state="1" delay="193" name="7" />
+        <item code="55" state="0" delay="4" name="7" />
+        <item code="56" state="0" delay="59" name="8" />
+        <item code="56" state="1" delay="165" name="8" />
+        <item code="57" state="0" delay="92" name="9" />
+        <item code="57" state="1" delay="143" name="9" />
+        <item code="48" state="0" delay="95" name="0" />
+        <item code="48" state="1" delay="150" name="0" />
+        <item code="13" state="0" delay="90" name="Enter" />
+        <item code="13" state="1" delay="120" name="Enter" />
+    </group>
+</macro>

@@ -1,0 +1,60 @@
+name: Extract original vendor XML corpus
+
+on:
+  push:
+    branches: [linux-gtk3-port]
+    paths:
+      - ".github/workflows/extract-vendor-xml.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: linux-gtk3-port
+      - name: Extract both archive layers and inventory original XML
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y 7zip
+          rm -rf /tmp/kg901-vendor
+          mkdir -p /tmp/kg901-vendor/outer /tmp/kg901-vendor/inner
+          7z x -y Keyboard_software.7z -o/tmp/kg901-vendor/outer >/dev/null
+          mapfile -d '' nested < <(find /tmp/kg901-vendor/outer -type f -iname '*.7z' -print0)
+          test "${#nested[@]}" -gt 0
+          for archive in "${nested[@]}"; do
+            dest="/tmp/kg901-vendor/inner/$(basename "${archive%.*}")"
+            mkdir -p "$dest"
+            7z x -y "$archive" "-o$dest" >/dev/null
+          done
+          mkdir -p linux/data/vendor-original
+          find /tmp/kg901-vendor -type f -iname '*.xml' -print0 | sort -z |
+          while IFS= read -r -d '' file; do
+            rel="${file#/tmp/kg901-vendor/}"
+            safe="$(printf '%s' "$rel" | sed 's#/#__#g; s#[^A-Za-z0-9._-]#_#g')"
+            install -m644 "$file" "linux/data/vendor-original/$safe"
+            printf '%s\t%s bytes\t%s\n' "$safe" "$(stat -c %s "$file")" "$rel"
+          done | tee linux/data/vendor-original/INVENTORY.tsv
+          test "$(find linux/data/vendor-original -maxdepth 1 -type f -iname '*.xml' | wc -l)" -gt 0
+          echo "Recovered XML files:"
+          cat linux/data/vendor-original/INVENTORY.tsv
+      - name: Commit recovered originals
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add linux/data/vendor-original
+          git commit -m "Preserve complete original vendor XML corpus"
+          git push origin HEAD:linux-gtk3-port
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kg901-original-vendor-xml
+          path: linux/data/vendor-original/
+          if-no-files-found: error
+          retention-days: 30

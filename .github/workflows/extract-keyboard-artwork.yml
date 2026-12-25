@@ -1,0 +1,49 @@
+name: Extract vendor keyboard artwork
+
+on:
+  push:
+    branches: [linux-gtk3-port]
+    paths:
+      - ".github/workflows/extract-keyboard-artwork.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: linux-gtk3-port
+      - name: Extract original keyboard images
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y 7zip
+          mkdir -p /tmp/kg901
+          7z x -y Keyboard_software.7z -o/tmp/kg901 >/dev/null
+          NESTED="$(find /tmp/kg901 -type f -iname 'Gaming Keyboard.7z' -print -quit)"
+          test -n "$NESTED"
+          7z x -y "$NESTED" -o/tmp/kg901/vendor >/dev/null
+          ROOT="$(find /tmp/kg901/vendor -type f -name img_keboard_demo.png -printf '%h\n' | head -n1)"
+          test -n "$ROOT"
+          install -m644 "$ROOT/img_keboard_demo.png" linux/data/img_keboard_demo.png
+          install -m644 "$ROOT/img_keboard_normal.png" linux/data/img_keboard_normal.png
+          install -m644 "$ROOT/img_keboard_checked.png" linux/data/img_keboard_checked.png
+          install -m644 "$ROOT/img_keboard_floating.png" linux/data/img_keboard_floating.png
+          file linux/data/img_keboard_*.png
+          sha256sum linux/data/img_keboard_*.png
+      - name: Commit extracted vendor artwork
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add linux/data/img_keboard_*.png
+          if git diff --cached --quiet; then
+            echo "Keyboard artwork already present."
+            exit 0
+          fi
+          git commit -m "Add original KG-901 keyboard artwork assets"
+          git push origin HEAD:linux-gtk3-port

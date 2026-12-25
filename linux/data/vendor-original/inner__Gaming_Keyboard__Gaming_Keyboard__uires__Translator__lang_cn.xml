@@ -1,0 +1,764 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<language name="简体中文" guid="{0DAEDE3C-6B94-4a81-9A55-C304FDD69D98}">
+  <context>
+    <!--没有上下文的翻译-->
+    <message>
+      <source>Media</source>
+      <translation>多媒体</translation>
+    </message>
+    <message>
+      <source>Volume-</source>
+      <translation>音量-</translation>
+    </message>
+    <message>
+      <source>Volume+</source>
+      <translation>音量+</translation>
+    </message>
+    <message>
+      <source>Mute</source>
+      <translation>静音</translation>
+    </message>
+    <message>
+      <source>Prev Track</source>
+      <translation>上一曲</translation>
+    </message>
+    <message>
+      <source>Play/Pause</source>
+      <translation>播放/暂停</translation>
+    </message>
+    <message>
+      <source>Next Track</source>
+      <translation>下一曲</translation>
+    </message>
+    <message>
+      <source>Email</source>
+      <translation>邮件</translation>
+    </message>
+    <message>
+      <source>Web/Home</source>
+      <translation>主页</translation>
+    </message>
+    <message>
+      <source>Calculator</source>
+      <translation>计算器</translation>
+    </message>
+    <message>
+      <source>www back</source>
+      <translation>网页后退</translation>
+    </message>
+    <message>
+      <source>www forward</source>
+      <translation>网页前进</translation>
+    </message>
+    <message>
+      <source>www stop</source>
+      <translation>网页停止</translation>
+    </message>
+    <message>
+      <source>www refresh</source>
+      <translation>网页刷新</translation>
+    </message>
+    <message>
+      <source>www search</source>
+      <translation>网页搜索</translation>
+    </message>
+    <message>
+      <source>Favorite</source>
+      <translation>收藏夹</translation>
+    </message>
+    <message>
+      <source>My PC</source>
+      <translation>我的电脑</translation>
+    </message>
+    <message>
+      <source>Select All</source>
+      <translation>全选</translation>
+    </message>
+    <message>
+      <source>Copy</source>
+      <translation>复制</translation>
+    </message>
+    <message>
+      <source>Cut</source>
+      <translation>剪切</translation>
+    </message>
+    <message>
+      <source>Paste</source>
+      <translation>粘贴</translation>
+    </message>
+    <message>
+      <source>Undo</source>
+      <translation>撤销</translation>
+    </message>
+    <message>
+      <source>Save</source>
+      <translation>保存</translation>
+    </message>
+    <message>
+      <source>Lock window</source>
+      <translation>锁屏</translation>
+    </message>
+    <message>
+      <source>Show desktop</source>
+      <translation>显示桌面</translation>
+    </message>
+    <message>
+      <source>Switch window</source>
+      <translation>切换窗口</translation>
+    </message>
+    <message>
+      <source>Minimize all window</source>
+      <translation>最小化所有窗口</translation>
+    </message>
+    <message>
+      <source>Close current window</source>
+      <translation>关闭当前窗口</translation>
+    </message>
+    <message>
+      <source>Minimize</source>
+      <translation>最小化</translation>
+    </message>
+    <message>
+      <source>Maxnimize</source>
+      <translation>最大化</translation>
+    </message>
+    <message>
+      <source>Loader</source>
+      <translation>自定义</translation>
+    </message>
+    <message>
+      <source>Close application</source>
+      <translation>关闭应用</translation>
+    </message>
+
+    <message>
+      <source>select all</source>
+      <translation>全选</translation>
+    </message>
+    <message>
+      <source>copy</source>
+      <translation>复制</translation>
+    </message>
+    <message>
+      <source>cut</source>
+      <translation>剪切</translation>
+    </message>
+    <message>
+      <source>paste</source>
+      <translation>粘贴</translation>
+    </message>
+    <message>
+      <source>undo</source>
+      <translation>撤销</translation>
+    </message>
+    <message>
+      <source>save</source>
+      <translation>保存</translation>
+    </message>
+    <message>
+      <source>Layout</source>
+      <translation>布局</translation>
+    </message>
+
+    <message>
+      <source>Please update to the latest firmware to use</source>
+      <translation>请升级到最新版本再使用</translation>
+    </message>
+    <message>
+      <source>All settings will be restored, are you sure you want to continue?</source>
+      <translation>所有的设置将会被重置, 是否继续?</translation>
+    </message>
+    <message>
+      <source>The firmware is already the latest version and no upgrade is required.</source>
+      <translation>固件已经是最新版本，无需升级</translation>
+    </message>
+    <message>
+      <source>Warning</source>
+      <translation>警告</translation>
+    </message>
+    <message>
+      <source>Please insert USB device</source>
+      <translation>请插入USB设备</translation>
+    </message>
+    <message>
+      <source>Firmware</source>
+      <translation>固件</translation>
+    </message>
+    <message>
+      <source>Early version</source>
+      <translation>固定版本</translation>
+    </message>
+    <message>
+      <source>Restore</source>
+      <translation>恢复出厂设置</translation>
+    </message>
+    <message>
+      <source>Disconnected</source>
+      <translation>未连接</translation>
+    </message>
+    <message>
+      <source>Connected</source>
+      <translation>已连接</translation>
+    </message>
+    <message>
+      <source>Repeat</source>
+      <translation>重复次数</translation>
+    </message>
+    <message>
+      <source>Delay</source>
+      <translation>延时时间</translation>
+    </message>
+    <message>
+      <source>Apply</source>
+      <translation>应用</translation>
+    </message>
+    <message>
+      <source>Exit</source>
+      <translation>退出</translation>
+    </message>
+    <message>
+      <source>Upgrade</source>
+      <translation>升级</translation>
+    </message>
+    <message>
+      <source>Recording keys</source>
+      <translation>被录制的按键</translation>
+    </message>
+    <message>
+      <source>MGroup</source>
+      <translation>宏组</translation>
+    </message>
+    <message>
+      <source>Keys and delay</source>
+      <translation>按键和延时</translation>
+    </message>
+
+    <message>
+      <source>Macro key</source>
+      <translation>宏键</translation>
+    </message>
+    <message>
+      <source>Single key</source>
+      <translation>单键</translation>
+    </message>
+    <message>
+      <source>Media key</source>
+      <translation>媒体键</translation>
+    </message>
+    <message>
+      <source>Function key</source>
+      <translation>功能键</translation>
+    </message>
+
+    <message>
+      <source>Repeat times</source>
+      <translation>重复次数</translation>
+    </message>
+    <message>
+      <source>Delay time</source>
+      <translation>延时时间</translation>
+    </message>
+    <message>
+      <source>No Delay</source>
+      <translation>无延时</translation>
+    </message>
+    <message>
+      <source>Start record</source>
+      <translation>开始录制</translation>
+    </message>
+    <message>
+      <source>Stop record</source>
+      <translation>停止录制</translation>
+    </message>
+
+    <message>
+      <source>Record Delay</source>
+      <translation>录制延时</translation>
+    </message>
+    <message>
+      <source>Fixed Delay</source>
+      <translation>固定延时</translation>
+    </message>
+
+    <message>
+      <source>Code</source>
+      <translation>键值</translation>
+    </message>
+    <message>
+      <source>Name</source>
+      <translation>名字</translation>
+    </message>
+    <message>
+      <source>State</source>
+      <translation>状态</translation>
+    </message>
+    <message>
+      <source>Delay/ms</source>
+      <translation>延时(ms)</translation>
+    </message>
+    <message>
+      <source>Control</source>
+      <translation>控制</translation>
+    </message>
+
+    <message>
+      <source>Media Sel</source>
+      <translation>媒体选择</translation>
+    </message>
+    <message>
+      <source>Volume-</source>
+      <translation>音量-</translation>
+    </message>
+    <message>
+      <source>Volume+</source>
+      <translation>音量+</translation>
+    </message>
+    <message>
+      <source>Mute</source>
+      <translation>静音</translation>
+    </message>
+    <message>
+      <source>CD Stop</source>
+      <translation>CD停止</translation>
+    </message>
+    <message>
+      <source>Prev Track</source>
+      <translation>上一曲</translation>
+    </message>
+    <message>
+      <source>Play/Pause</source>
+      <translation>播放/暂停</translation>
+    </message>
+    <message>
+      <source>Next Track</source>
+      <translation>下一曲</translation>
+    </message>
+    <message>
+      <source>Email</source>
+      <translation>邮件</translation>
+    </message>
+    <message>
+      <source>Web/Home</source>
+      <translation>网页/主页</translation>
+    </message>
+    <message>
+      <source>My PC</source>
+      <translation>我的电脑</translation>
+    </message>
+    <message>
+      <source>Calculator</source>
+      <translation>计算器</translation>
+    </message>
+    <message>
+      <source>Open</source>
+      <translation>打开</translation>
+    </message>
+    <message>
+      <source>Close</source>
+      <translation>关闭</translation>
+    </message>
+    <message>
+      <source>Undo</source>
+      <translation>撤销</translation>
+    </message>
+    <message>
+      <source>Save</source>
+      <translation>保存</translation>
+    </message>
+    <message>
+      <source>Copy</source>
+      <translation>复制</translation>
+    </message>
+    <message>
+      <source>Cut</source>
+      <translation>剪切</translation>
+    </message>
+    <message>
+      <source>Paste</source>
+      <translation>粘贴</translation>
+    </message>
+    <message>
+      <source>Search</source>
+      <translation>搜索</translation>
+    </message>
+    <message>
+      <source>Select All</source>
+      <translation>全选</translation>
+    </message>
+    <message>
+      <source>Zoom Out</source>
+      <translation>缩小</translation>
+    </message>
+    <message>
+      <source>Zoom In</source>
+      <translation>放大</translation>
+    </message>version
+
+    <message>
+      <source>Firmwar:</source>
+      <translation>固件:</translation>
+    </message>
+
+    <message>
+      <source>undo</source>
+      <translation>撤销</translation>
+    </message>
+    <message>
+      <source>save</source>
+      <translation>保存</translation>
+    </message>
+    <message>
+      <source>copy</source>
+      <translation>复制</translation>
+    </message>
+    <message>
+      <source>cut</source>
+      <translation>剪切</translation>
+    </message>
+    <message>
+      <source>paste</source>
+      <translation>粘贴</translation>
+    </message>
+    <message>
+      <source>search</source>
+      <translation>搜索</translation>
+    </message>
+    <message>
+      <source>select all</source>
+      <translation>全选</translation>
+    </message>
+    <message>
+      <source>delete</source>
+      <translation>删除</translation>
+    </message>
+
+
+    <message>
+      <source>Long Bright</source>
+      <translation>长亮</translation>
+    </message>
+    <message>
+      <source>Game Ladder</source>
+      <translation>游戏阶梯</translation>
+    </message>
+    <message>
+      <source>Breathe</source>
+      <translation>呼吸</translation>
+    </message>
+    <message>
+      <source>Shadows Move Forward</source>
+      <translation>暗影前行</translation>
+    </message>
+    <message>
+      <source>Go With The Flow</source>
+      <translation>随波逐流</translation>
+    </message>
+    <message>
+      <source>Peak Turn</source>
+      <translation>峰回路转</translation>
+    </message>
+    <message>
+      <source>Hug Each Other</source>
+      <translation>涌泉相抱</translation>
+    </message>
+    <message>
+      <source>Sparkling</source>
+      <translation>波光粼粼</translation>
+    </message>
+    <message>
+      <source>Ripples</source>
+      <translation>泛起涟漪</translation>
+    </message>
+    <message>
+      <source>No Trace On Snow</source>
+      <translation>踏雪无痕</translation>
+    </message>
+    <message>
+      <source>Fast Dusty</source>
+      <translation>奔逸绝尘</translation>
+    </message>
+    <message>
+      <source>Six Heart Chain</source>
+      <translation>六心连锁</translation>
+    </message>
+    <message>
+      <source>Dragon And Tiger Leap</source>
+      <translation>龙腾虎跃</translation>
+    </message>
+    <message>
+      <source>Dapeng Spreads Its Wings</source>
+      <translation>大鹏展翅</translation>
+    </message>
+    <message>
+      <source>Digital Age</source>
+      <translation>数码时代</translation>
+    </message>
+    <message>
+      <source>Add Fuel To The Flames</source>
+      <translation>推波助澜</translation>
+    </message>
+    <message>
+      <source>Stars Twinkle</source>
+      <translation>星光闪烁</translation>
+    </message>
+    <message>
+      <source>Microwave</source>
+      <translation>微波凌凌</translation>
+    </message>
+    <message>
+      <source>Meteor Rushing To The Moon</source>
+      <translation>流星赶月</translation>
+    </message>
+    <message>
+      <source>Flags Flying</source>
+      <translation>旗彩飞扬</translation>
+    </message>
+    <message>
+      <source>Startup Screen</source>
+      <translation>开机画面</translation>
+    </message>
+    <message>
+      <source>Custom Button</source>
+      <translation>自定义按键</translation>
+    </message>
+
+    <message>
+      <source>Brilliant and brilliant</source>
+      <translation>流光溢彩</translation>
+    </message>
+    <message>
+      <source>Spectral Cycle</source>
+      <translation>光谱循环</translation>
+    </message>
+    <message>
+      <source>Color breathing</source>
+      <translation>彩色呼吸</translation>
+    </message>
+    <message>
+      <source>Red Fixed_on</source>
+      <translation>红色恒亮</translation>
+    </message>
+    <message>
+      <source>Green Fixed_on</source>
+      <translation>绿色恒亮</translation>
+    </message>
+    <message>
+      <source>Blue Fixed_on</source>
+      <translation>蓝色恒亮</translation>
+    </message>
+    <message>
+      <source>Yellow Fixed_on</source>
+      <translation>黄色恒亮</translation>
+    </message>
+    <message>
+      <source>Violet Fixed_on</source>
+      <translation>紫色恒亮</translation>
+    </message>
+    <message>
+      <source>Indigo Fixed_on</source>
+      <translation>靛色恒亮</translation>
+    </message>
+    <message>
+      <source>White Fixed_on</source>
+      <translation>白色恒亮</translation>
+    </message>
+    <message>
+      <source>Mixed color Fixed_on</source>
+      <translation>混色恒亮</translation>
+    </message>
+    <message>
+      <source>Lighting off</source>
+      <translation>灯光关闭</translation>
+    </message>
+
+    <message>
+      <source>Failed to start the upgrade exe</source>
+      <translation>启动升级程序失败</translation>
+    </message>
+    <message>
+      <source>Please press the keyboard to get the key</source>
+      <translation>请按下键盘获取键值</translation>
+    </message>
+    <message>
+      <source>Failed to open USB</source>
+      <translation>打开USB失败</translation>
+    </message>
+    <message>
+      <source>OK</source>
+      <translation>确定</translation>
+    </message>
+    <message>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </message>
+    <message>
+      <source>Delete</source>
+      <translation>删除</translation>
+    </message>
+  </context>
+  <context name="messagebox">
+    <message>
+      <source>ok</source>
+      <translation>确定</translation>
+    </message>
+    <message>
+      <source>cancel</source>
+      <translation>取消</translation>
+    </message>
+    <message>
+      <source>retry</source>
+      <translation>重试</translation>
+    </message>
+  </context>
+  <context name="dlg_main">
+    <message>
+      <source>Panel LED</source>
+      <translation>主灯</translation>
+    </message>
+    <message>
+      <source>Side LED</source>
+      <translation>侧灯</translation>
+    </message>
+    <message>
+      <source>close</source>
+      <translation>关闭窗口</translation>
+    </message>
+    <message>
+      <source>Keyboard</source>
+      <translation>键盘</translation>
+    </message>
+    <message>
+      <source>Mouse</source>
+      <translation>鼠标</translation>
+    </message>
+    <message>
+      <source>Headset</source>
+      <translation>耳机</translation>
+    </message>
+
+    <message>
+      <source>Macro</source>
+      <translation>宏录制</translation>
+    </message>
+    <message>
+      <source>LED</source>
+      <translation>灯效</translation>
+    </message>
+    <message>
+      <source>Settings</source>
+      <translation>设置</translation>
+    </message>
+
+    <message>
+      <source>Color effects</source>
+      <translation>灯效模式</translation>
+    </message>
+    <message>
+      <source>Speed</source>
+      <translation>速度</translation>
+    </message>
+    <message>
+      <source>Direction</source>
+      <translation>方向</translation>
+    </message>
+    <message>
+      <source>Left</source>
+      <translation>左</translation>
+    </message>
+    <message>
+      <source>Right</source>
+      <translation>右</translation>
+    </message>
+    <message>
+      <source>Color</source>
+      <translation>颜色</translation>
+    </message>
+    <message>
+      <source>Brightness</source>
+      <translation>亮度</translation>
+    </message>
+
+    <message>
+      <source>Area1</source>
+      <translation>区域1</translation>
+    </message>
+    <message>
+      <source>Area2</source>
+      <translation>区域2</translation>
+    </message>
+    <message>
+      <source>Area3</source>
+      <translation>区域3</translation>
+    </message>
+    <message>
+      <source>Area4</source>
+      <translation>区域4</translation>
+    </message>
+    <message>
+      <source>Area5</source>
+      <translation>区域5</translation>
+    </message>
+    <message>
+      <source>Area6</source>
+      <translation>区域6</translation>
+    </message>
+
+    <message>
+      <source>PRISMO EFFECT</source>
+      <translation>流光溢彩</translation>
+    </message>
+    <message>
+      <source>WAVE EFFECT 1</source>
+      <translation>波浪1</translation>
+    </message>
+    <message>
+      <source>7 COLORS BREATHING</source>
+      <translation>7色呼吸</translation>
+    </message>
+    <message>
+      <source>WAVE EFFECT 2</source>
+      <translation>波浪2</translation>
+    </message>
+    <message>
+      <source>SINGLE COLOR</source>
+      <translation>单色常亮</translation>
+    </message>
+    <message>
+      <source>WAVE EFFECT 3</source>
+      <translation>波浪3</translation>
+    </message>
+    <message>
+      <source>CUSTOM MODE</source>
+      <translation>自定义模式</translation>
+    </message>
+    <message>
+      <source>TOUCH RESPONSE EFFECT</source>
+      <translation>触摸响应</translation>
+    </message>
+    <message>
+      <source>VOICE RESPONSE EFFEC</source>
+      <translation>语音响应</translation>
+    </message>
+
+    <message>
+      <source>P1</source>
+      <translation>模式一</translation>
+    </message>
+    <message>
+      <source>P2</source>
+      <translation>模式二</translation>
+    </message>
+    <message>
+      <source>P3</source>
+      <translation>模式三</translation>
+    </message>
+    <message>
+      <source>Please update to the latest firmware to use!</source>
+      <translation>请更新到最新固件后使用!</translation>
+    </message>
+    <message>
+      <source>Update prompt</source>
+      <translation>更新提示</translation>
+    </message>
+  </context>
+</language>
