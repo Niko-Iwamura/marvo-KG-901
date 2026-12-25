@@ -31,7 +31,7 @@ test: $(TARGET)
 install: $(TARGET)
 	install -Dm755 $(TARGET) $(DESTDIR)$(PREFIX)/bin/$(TARGET)
 	install -d $(DESTDIR)$(DATADIR)
-	install -m644 data/positions.xml data/vendor-config.xml data/ledeffect-default.xml data/macro-default.xml data/record-default.xml data/sidemodel-default.xml $(DESTDIR)$(DATADIR)/
+	install -m644 data/positions.xml data/vendor-config.xml data/ledeffect-default.xml data/macro-default.xml data/record-default.xml data/sidemodel-default.xml data/img_keboard_demo.png data/img_keboard_normal.png data/img_keboard_checked.png data/img_keboard_floating.png $(DESTDIR)$(DATADIR)/
 	install -Dm644 udev/70-marvo-kg901.rules $(DESTDIR)/etc/udev/rules.d/70-marvo-kg901.rules
 
 uninstall:
