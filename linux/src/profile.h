@@ -13,6 +13,7 @@ typedef struct {
 typedef struct {
     KgLedSetting led[22];
     int selected_effect;
+    int led_count, side_count;
     int side_selected;
     int side_brightness[12];
     GPtrArray *macro_groups;
