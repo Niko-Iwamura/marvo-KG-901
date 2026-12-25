@@ -67,3 +67,5 @@ jobs:
           path: inspection/
           if-no-files-found: error
           retention-days: 14
+
+# Keep this workflow in sync with the archived vendor payload.
