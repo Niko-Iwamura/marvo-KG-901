@@ -59,6 +59,35 @@ The jump table at `0x41f528` maps selector values to the nested tab page: select
 
 The second 22-byte selector table at `0x41f560` repeats this mapping for the other update path. The Linux GTK page now follows this recovered mapping. The screenshot with `Startup Screen` selected (effect 20) visibly shows Speed and Brightness only, consistent with page 1. Do not assume every effect meaningfully uses every field just because the XML stores four attributes; hidden fields are retained when saving so per-effect XML data is not discarded.
 
+All 22 entries in the vendor dropdown are present, in order:
+
+| Index | Original Panel LED style | Original controls |
+|---:|---|---|
+| 0 | Long Bright | Brightness |
+| 1 | Game Ladder | Brightness |
+| 2 | Breathe | Speed, Brightness |
+| 3 | Shadows Move Forward | Speed, Brightness |
+| 4 | Go With The Flow | Speed, Brightness, Left/Right |
+| 5 | Peak Turn | Speed, Brightness, Left/Right |
+| 6 | Hug Each Other | Speed, Brightness, Left/Right |
+| 7 | Sparkling | Speed, Brightness, Left/Right |
+| 8 | Ripples | Speed, Brightness |
+| 9 | No Trace On Snow | Speed, Brightness |
+| 10 | Fast Dusty | Speed, Brightness |
+| 11 | Six Heart Chain | Speed, Brightness |
+| 12 | Dragon And Tiger Leap | Speed, Brightness |
+| 13 | Dapeng Spreads Its Wings | Speed, Brightness |
+| 14 | Digital Age | Speed, Brightness |
+| 15 | Add Fuel To The Flames | Speed, Brightness |
+| 16 | Stars Twinkle | Speed, Brightness |
+| 17 | Microwave | Speed, Brightness |
+| 18 | Meteor Rushing To The Moon | Speed, Brightness |
+| 19 | Flags Flying | Speed, Brightness |
+| 20 | Startup Screen | Speed, Brightness |
+| 21 | Custom Button | Brightness, M1/M2 loader (speed hidden) |
+
+The image `dickhead_made_menu.jpg` contains three scrolled captures of this complete dropdown. The screenshot `if-and-keyboard-layout.png` shows `Startup Screen` selected and only the Speed and Brightness sliders, agreeing with the recovered page map.
+
 ### macro.xml
 
 The original is deliberately multi-root: a `config` element followed by a `macro` element. It is not a well-formed single-root XML document. A tolerant reader can wrap the sequence in a synthetic root, but a writer intended for the Windows application must continue to emit the original two-root shape.
