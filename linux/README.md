@@ -1,0 +1,77 @@
+# Marvo KG-901 — native Linux GTK3 port
+
+A native C/GTK3 utility for the Marvo KG-901 gaming keyboard. It replaces the Windows Shinetek driver UI with a GTK3 application, a hidapi backend, editable vendor-format profile files, and a keyboard map.
+
+**Implemented:** HID discovery/connect/disconnect for VID:PID 1a2c:99f4, the vendor status transaction, a 22-effect Panel LED editor, opt-in LED feature-report writes, a 117-entry vendor key map, and an offline macro XML editor. The packet implementation is static reverse engineering and still needs validation on a physical keyboard.
+
+## Build (Debian / Ubuntu / Kubuntu)
+
+```sh
+sudo apt install build-essential pkg-config libgtk-3-dev libhidapi-dev libxml2-dev
+make
+make test
+./marvo-kg901
+```
+
+Install the binary and udev rule:
+
+```sh
+sudo make install
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+```
+
+Unplug and replug the keyboard after installing the rule. Run the application as the desktop user, not with sudo. The rule adds TAG+=uaccess to matching hidraw nodes.
+
+## Reverse-engineering evidence
+
+The repository's Keyboard_software.7z contains the ShinetekTools Windows utility, UI resources, XML profiles, and keyboard geometry. Archive SHA-256:
+
+225d37bacafa9bb4a8fd1ae853297bfe3c87e4befa3d64c00ca339926a8b9324
+
+The vendor executable is a 32-bit Windows PE importing HID.DLL and SETUPAPI.DLL, including HidD_GetFeature and HidD_SetFeature. config.xml identifies VID 1a2c, PID 99f4, interface 1, subdevice 7. It is HID feature-report I/O, not a serial interface.
+
+Static disassembly established an 8-byte status transaction at 0x41d08c:
+
+```text
+07 F1 00 00 00 00 00 00
+```
+
+It is sent with HidD_SetFeature, followed by an 8-byte HidD_GetFeature operation.
+
+The Panel LED routine at 0x41fa00 constructs report 07 FF. The reconstructed layout is:
+
+| Byte | Meaning |
+|---:|---|
+| 0 | Report ID 0x07 |
+| 1 | Panel LED command 0xFF |
+| 2 | Vendor-mapped direction (1->0, 2->1, 3->2) |
+| 3 | Effect index (0-21) |
+| 4 | Speed (0-2) |
+| 5 | Selection/custom flag (0-1) |
+| 6 | Direction (same mapped value) |
+| 7 | Brightness (0-5) |
+
+This is cross-checked against the vendor's ledeffect.xml four-field records and explicit stores in the disassembly. It is not hardware-verified. LED writes are disabled by default and require an explicit experimental-write checkbox.
+
+The original positions.xml contains 117 entries with key rectangles, Windows virtual-key IDs and USB HID usages. The 22 effect names and four setting fields are preserved. The vendor macro.xml has two top-level elements (config and macro); the loader wraps this malformed multi-root form before parsing.
+
+## Not yet implemented
+
+Macro recording/upload, per-key RGB, hidden side-LED commands, P1/P2/P3 onboard profile switching, flash persistence, tray behavior and factory Restore are not enabled. The binary contains additional packet prefixes (including 07 F0 AA and a 07 FF ... FF 20 side path), but their full semantics have not been established. No guessed commands are emitted.
+
+The macro editor is intentionally offline-only: it reads and writes vendor-shaped XML under ~/.config/marvo-kg901/, but does not claim to upload it to the keyboard.
+
+## Layout
+
+- src/ — GTK3 application, hidapi transport, XML profile handling and keyboard renderer.
+- data/ — vendor-derived key geometry/configuration and default profiles.
+- udev/ — per-device desktop-session access rule.
+- Makefile — build, data validation, install and uninstall.
+
+## Next reverse-engineering tasks
+
+1. Capture the 07 F1 and 07 FF reports from a physical KG-901 and compare the response/LED behavior.
+2. Trace the side-LED 07 FF ... FF 20 branch and map 07 F0 AA.
+3. Trace the complete macro recording and upload routine.
+4. Identify non-destructive profile switching/persistence before attempting flash or Restore operations.
