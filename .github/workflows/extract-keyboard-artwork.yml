@@ -24,7 +24,10 @@ jobs:
           sudo apt-get install -y 7zip
           mkdir -p /tmp/kg901
           7z x -y Keyboard_software.7z -o/tmp/kg901 >/dev/null
-          ROOT="$(find /tmp/kg901 -type f -name img_keboard_demo.png -printf '%h\n' | head -n1)"
+          NESTED="$(find /tmp/kg901 -type f -iname 'Gaming Keyboard.7z' -print -quit)"
+          test -n "$NESTED"
+          7z x -y "$NESTED" -o/tmp/kg901/vendor >/dev/null
+          ROOT="$(find /tmp/kg901/vendor -type f -name img_keboard_demo.png -printf '%h\n' | head -n1)"
           test -n "$ROOT"
           install -m644 "$ROOT/img_keboard_demo.png" linux/data/img_keboard_demo.png
           install -m644 "$ROOT/img_keboard_normal.png" linux/data/img_keboard_normal.png
