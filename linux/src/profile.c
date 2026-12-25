@@ -239,6 +239,7 @@ static void load_side_model(KgProfile *profile)
             if (node->type != XML_ELEMENT_NODE || xmlStrcmp(node->name, BAD_CAST "item") != 0) continue;
             profile->side_brightness[index++] = CLAMP(prop_int(node, "brightness", 5), 0, 255);
         }
+        profile->side_count = index;
         xmlFreeDoc(doc);
     }
     g_free(source);
@@ -262,6 +263,7 @@ bool kg_profile_load(KgProfile *profile, GError **error)
             profile->led[index].selection = CLAMP(prop_int(node, "selection", 0), 0, 1);
             ++index;
         }
+        profile->led_count = index;
         xmlChar *selected = xmlGetProp(root, BAD_CAST "sel");
         if (selected) { profile->selected_effect = CLAMP(atoi((const char *)selected), 0, 21); xmlFree(selected); }
         xmlFreeDoc(doc);
@@ -277,7 +279,8 @@ bool kg_profile_load(KgProfile *profile, GError **error)
 
 bool kg_profile_save_led(KgProfile *profile, GError **error)
 {
-    GString *xml = g_string_new("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<effect sel=\"11\">\n");
+    GString *xml = g_string_new("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
+    g_string_append_printf(xml, "<effect sel=\"%d\">\n", CLAMP(profile->selected_effect, 0, 21));
     for (int i = 0; i < 22; ++i) {
         KgLedSetting *s = &profile->led[i];
         g_string_append_printf(xml,
