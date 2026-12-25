@@ -17,7 +17,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: linux-gtk3-port
-          token: \${{ secrets.GITHUB_TOKEN }}
       - name: Extract original keyboard images
         run: |
           set -euo pipefail
