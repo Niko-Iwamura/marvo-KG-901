@@ -352,6 +352,19 @@ bool kg_profile_save_records(KgProfile *profile, GError **error)
     return ok;
 }
 
+bool kg_profile_save_side_model(KgProfile *profile, GError **error)
+{
+    GString *xml = g_string_new("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
+    g_string_append_printf(xml, "<effect sel=\"%d\">\n", CLAMP(profile->side_selected, 0, 255));
+    for (int i = 0; i < 12; ++i)
+        g_string_append_printf(xml, "  <item brightness=\"%d\" />\n", CLAMP(profile->side_brightness[i], 0, 255));
+    g_string_append(xml, "</effect>\n");
+    char *path = kg_user_path("sidemodel.xml");
+    bool ok = g_file_set_contents(path, xml->str, xml->len, error);
+    g_free(path); g_string_free(xml, TRUE);
+    return ok;
+}
+
 const char *kg_effect_name(unsigned index)
 {
     return index < 22 ? effect_names[index] : "Unknown";
