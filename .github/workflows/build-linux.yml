@@ -8,7 +8,9 @@ on:
       - "linux/data/**"
       - "linux/Makefile"
       - "linux/udev/**"
-      - "linux/README.md"\n      - "linux/docs/**"
+      - "linux/README.md"
+      - "linux/docs/**"
+      - "linux/docs/**"
       - ".github/workflows/build-linux.yml"
   pull_request:
     paths:
@@ -16,6 +18,8 @@ on:
       - "linux/data/**"
       - "linux/Makefile"
       - "linux/udev/**"
+      - "linux/README.md"
+      - "linux/docs/**"
       - ".github/workflows/build-linux.yml"
   workflow_dispatch:
 
