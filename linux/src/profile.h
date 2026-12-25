@@ -6,8 +6,17 @@ typedef struct { int speed, brightness, direction, selection; } KgLedSetting;
 typedef struct { int code, state, delay_ms; char *name; } KgMacroEvent;
 typedef struct { char *name; GPtrArray *events; } KgMacroGroup;
 typedef struct {
+    int target_code, type, repeat;
+    char *name, *group;
+    GPtrArray *events;
+} KgRecordAssignment;
+typedef struct {
     KgLedSetting led[22];
+    int selected_effect;
+    int side_selected;
+    int side_brightness[12];
     GPtrArray *macro_groups;
+    GPtrArray *record_assignments;
     int repeat, delay_mode, delay_ms;
 } KgProfile;
 const char *kg_data_dir(void);
@@ -20,4 +29,5 @@ void kg_profile_clear(KgProfile *profile);
 bool kg_profile_load(KgProfile *profile, GError **error);
 bool kg_profile_save_led(KgProfile *profile, GError **error);
 bool kg_profile_save_macros(KgProfile *profile, GError **error);
+bool kg_profile_save_records(KgProfile *profile, GError **error);
 #endif
