@@ -1,0 +1,164 @@
+<?xml version="1.0"?>
+<SOUI trCtx="dlg_main" name="mainWindow" title="@string/title" bigIcon="ICON_LOGO:32" smallIcon="ICON_LOGO:16" resize="0" width="1024" height="640" margin="20,5,5,5" resizable="0" wndType="appMain" appWnd="1">
+  <root skin="skin_bg_png" cache="1">
+    <caption pos="0,0,-0,30" show="1">
+      <icon pos="10,8" src="ICON_LOGO:18" visible="0" />
+      <text colorText="#ffffff" name="title" width="870" pos="[40,{0" align="center" visible="0">www.xxxxx.net</text>
+      <imgbtn name="btn_more" size="36,25" skin="skin_more_menu_png" pos="-83,0" animate="1" visible="0"/>
+      <imgbtn name="btn_min" skin="_skin.sys.btn.close" pos="-45,0" animate="1" />
+      <!--<imgbtn name="btn_close" skin="_skin.sys.btn.close" pos="-45,0" animate="1" />
+			<imgbtn name="btn_min" skin="_skin.sys.btn.minimize" pos="-83,0" animate="1" show="0" />-->
+    </caption>
+    <shellnotifyicon id="110" tip="@string/product" menu="SMENU:menu_tray" ico="ICON_LOGO:16" />
+    <tabctrl2 size="1024, 610" tabPos="0" tabAlign="bottom" colorText="#ffffff" pos="0,30" show="1" curSel="0" focusable="0" tabHeight="0" iconSkin="skin_table_main_icon_png" text-y="50" icon-x="12" tabInterSize="0" tabSkin="skin_table_main_bg_png">
+      <page2 title="" tip="Keyboard">
+        <tabctrl pos="[5,[0" size="1014,600" tabAlign="right" tabSkin="skin_state_func_bg_png" tabInterSize="2" tabWidth="180" tabHeight="80" colorText="#FFFFFF" focusable="0" show="1" curSel="0" font="face:OpenSans-Bold.ttf,size:14">
+          <page title="Macro" tip="Macro record" width="744">
+            <cbimg pos="120,110" size="600, 291" name="img_keyboard" type="0" bg="main:img_keboard_normal_png" chking="main:img_keboard_floating_png" chked="main:img_keboard_checked_png" crdxml="/positions.xml" colorBkgnd="#ffffffff" skin="skin_img_keboard_floating_png" />
+          </page>
+          <page title="Panel LED" tip="Panel LED" offset="12">
+            <text pos="160,82" width="200" align="right">Color effects</text>
+            <combobox name="cbx_color_effect" inset="10, 0" size="230, 30" dropDown="1" dotted="0" animateTime="200" curSel="0" drawFocusRect="0" colorText="#ffffffff" pos="368,76" btnSkin="skin_icon_color_effects_png" autoFitDropBtn="1" skin="skin_state_color_effects_png" offset="0, 0">
+              <liststyle iconSkin="" itemSkin="" itemHeight="24" colorText="#000000" colorSelText="#FFFFFF" colorItemBkgnd="#FFFFFF" colorItemSelBkgnd="rgb(51,153,255)" />
+              <editstyle inset="5,0,5,0" colorText="#000000" align="left" colorBkgnd="#FFFFFF" />
+              <items>
+                <item text="Long Bright" icon="0" data="0" />
+                <item text="Game Ladder" icon="1" data="1" />
+                <item text="Breathe" icon="2" data="2" />
+                <item text="Shadows Move Forward" icon="3" data="3" />
+                <item text="Go With The Flow" icon="4" data="4" />
+                <item text="Peak Turn" icon="5" data="5" />
+                <item text="Hug Each Other" icon="6" data="6" />
+                <item text="Sparkling" icon="7" data="7" />
+                <item text="Ripples" icon="8" data="8" />
+                <item text="No Trace On Snow" icon="9" data="9" />
+                <item text="Fast Dusty" icon="10" data="10" />
+                <item text="Six Heart Chain" icon="11" data="11" />
+                <item text="Dragon And Tiger Leap" icon="12" data="12" />
+                <item text="Dapeng Spreads Its Wings" icon="13" data="13" />
+                <item text="Digital Age" icon="14" data="14" />
+                <item text="Add Fuel To The Flames" icon="15" data="15" />
+                <item text="Stars Twinkle" icon="16" data="16" />
+                <item text="Microwave" icon="17" data="17" />
+                <item text="Meteor Rushing To The Moon" icon="18" data="18" />
+                <item text="Flags Flying" icon="19" data="19" />
+                <item text="Startup Screen" icon="20" data="20" />
+                <item text="Custom Button" icon="21" data="21" />
+              </items>
+            </combobox>
+            <window pos="120,110" size="600, 291" skin="skin_img_keboard_demo_png" />
+            <tabctrl pos="116,390" size="610,180" name="tab_color_effect" tabHeight="0" cursel="0" colorBkgnd="#4f4f4f55">
+              <page layout="vbox" gravity="center">
+                <window layout="hbox" weight="1" gravity="center">
+                  <text pos="184,24" extend="10,10,10,10">Speed</text>
+                  <sliderbar name="bar_general_speed_0" size="280, 24" thumbInRail="0" alpha="200" width="280" value="2" min="0" max="2" pos="176,48" bkgndSkin="skin_bg_progress_bg_png" posSkin="skin_bg_progress_pos_png" thumbSkin="skin_state_progres_thum_png" />
+                </window>
+                <window layout="hbox" weight="1" gravity="center">
+                  <text pos="184,24" extend="10,10,10,10">Brightness</text>
+                  <sliderbar name="bar_const_brightness_0" size="280, 24" thumbInRail="0" alpha="200" width="280" value="5" min="0" max="5" pos="176,48" bkgndSkin="skin_bg_progress_bg_png" posSkin="skin_bg_progress_pos_png" thumbSkin="skin_state_progres_thum_png" />
+                </window>
+                <group layout="hbox" extend="10,10,10,10" weight="1" pos="176,96" size="280, 68" align="left" headerHeight="0" round="1" valign="middle" colorLine1="#4f4f4fff" colorLine2="#4f4f4f55" gravity="center">
+                  Direction
+                  <window weight="1" layout="hbox" gravity="center">
+                    <window weight="1" gravity="center" />
+                    <radioex size="88, 32" iconSkin="_skin.sys.radio" iconPos="10, 15" name="radio_direction_left_0" gravity="center" layout_gravity="center">Left</radioex>
+                    <window weight="1" gravity="center" />
+                    <radioex size="88, 32" iconSkin="_skin.sys.radio" iconPos="10, 15" name="radio_direction_right_0">Right</radioex>
+                    <window weight="1" gravity="center" />
+
+                  </window>
+                </group>
+              </page>
+              <page layout="vbox" gravity="center">
+                <window layout="hbox" weight="1" gravity="center">
+                  <text pos="184,24" extend="10,10,10,10">Speed</text>
+                  <sliderbar name="bar_general_speed_1" size="280, 24" thumbInRail="0" alpha="200" width="280" value="2" min="0" max="2" pos="176,48" bkgndSkin="skin_bg_progress_bg_png" posSkin="skin_bg_progress_pos_png" thumbSkin="skin_state_progres_thum_png" />
+                </window>
+                <window layout="hbox" weight="1" gravity="center">
+                  <text pos="184,24" extend="10,10,10,10">Brightness</text>
+                  <sliderbar name="bar_const_brightness_1" size="280, 24" thumbInRail="0" alpha="200" width="280" value="5" min="0" max="5" pos="176,48" bkgndSkin="skin_bg_progress_bg_png" posSkin="skin_bg_progress_pos_png" thumbSkin="skin_state_progres_thum_png" />
+                </window>
+              </page>
+              <page layout="vbox" gravity="center">
+                <window layout="hbox" weight="1" gravity="center">
+                  <text pos="184,24" extend="10,10,10,10">Brightness</text>
+                  <sliderbar name="bar_const_brightness_2" size="280, 24" thumbInRail="0" alpha="200" width="280" value="5" min="0" max="5" pos="176,48" bkgndSkin="skin_bg_progress_bg_png" posSkin="skin_bg_progress_pos_png" thumbSkin="skin_state_progres_thum_png" />
+                </window>
+              </page>
+              <page layout="vbox" gravity="center">
+                <window layout="hbox" weight="1" gravity="center">
+                  <text pos="0,0" extend="10,10,10,10"></text>
+                  <sliderbar name="bar_general_speed_3" size="0, 0" thumbInRail="0" alpha="200" width="280" value="2" min="0" max="2" pos="176,48" bkgndSkin="skin_bg_progress_bg_png" posSkin="skin_bg_progress_pos_png" thumbSkin="skin_state_progres_thum_png" />
+                </window>
+                <window layout="hbox" weight="1" gravity="center">
+                  <text pos="184,24" extend="10,10,10,10">Brightness</text>
+                  <sliderbar name="bar_const_brightness_3" size="280, 24" thumbInRail="0" alpha="200" width="280" value="5" min="0" max="5" pos="176,48" bkgndSkin="skin_bg_progress_bg_png" posSkin="skin_bg_progress_pos_png" thumbSkin="skin_state_progres_thum_png" />
+                </window>
+                <group layout="hbox" extend="10,10,10,10" weight="1" pos="176,96" size="280, 68" align="left" headerHeight="0" round="1" valign="middle" colorLine1="#4f4f4fff" colorLine2="#4f4f4f55" gravity="center">
+                  Loader
+                  <window weight="1" layout="hbox" gravity="center">
+                    <window weight="1" gravity="center" />
+                    <radioex size="88, 32" iconSkin="_skin.sys.radio" iconPos="10, 15" name="radio_loader_left_3" gravity="center" layout_gravity="center">M1</radioex>
+                    <window weight="1" gravity="center" />
+                    <radioex size="88, 32" iconSkin="_skin.sys.radio" iconPos="10, 15" name="radio_loader_center_3">M2</radioex>
+                    <window weight="1" gravity="center" />
+                    <radioex size="0, 0" iconSkin="_skin.sys.radio" iconPos="10, 15" name="radio_loader_right_3">M3</radioex>
+                    <window weight="1" gravity="center" />
+                  </window>
+                </group>
+              </page>
+            </tabctrl>
+          </page>
+
+          <page title="Settings" tip="Settings">
+            <imgbtn name="btn_restore_factory" pos="240,280" size="328, 50" tip="" animate="1" skin="skin_state_record_png" colorText="#ffffffff">Restore</imgbtn>
+          </page>
+        </tabctrl>
+        <combobox inset="30,0" name="cbx_in_lv" size="180, 40" dropHeight="150" dotted="0" curSel="0" drawFocusRect="0" colorText="#ffffffff" pos="{0,300" skin="skin_cbox_profile_normal_png" btnSkin="skin_cbox_profile_ico_png" autoFitDropBtn="1" dropDown="1" visible="0">
+          <liststyle inset="30,0" iconSkin="" itemSkin="" itemHeight="40" colorText="#000000" colorSelText="#FFFFFF" colorItemBkgnd="#FFFFFF" colorItemSelBkgnd="rgb(51,153,255)" />
+          <editstyle inset="5,0,5,0" colorText="#000000" align="left" enable="0" colorBkgnd="#ffffffff" />
+          <items>
+            <item text="P1" data="0" />
+            <item text="P2" data="1" />
+            <item text="P3" data="2" />
+          </items>
+        </combobox>
+        <text pos="{0,-20" name="version" align="right" layout_xGravity="right">Firmwar:</text>
+        <link pos="760,568" size="248, 24" href="www.marvo-tech.com" cursor="hand" colorText="#FFFFFF" colorTextHover="rgb(231,155,64)" font="face:宋体,bold:1,size:17" fontHover="face:宋体,bold:1,size:17">www.marvo-tech.com</link>
+      </page2>
+      <page2 title="" tip="Mouse" >
+
+        <page title="Side LED" tip="Side LED" visible="0">
+          <text pos="160,82" width="200" align="right">Color effects</text>
+          <combobox name="cbx_side_color_effect" inset="10, 0" size="260, 30" dropDown="1" dotted="0" animateTime="200" curSel="0" drawFocusRect="0" colorText="#ffffffff" pos="368,76" btnSkin="skin_icon_color_effects_png" autoFitDropBtn="1" skin="skin_state_color_effects_png" offset="0, 0">
+            <liststyle iconSkin="" itemSkin="" itemHeight="24" colorText="#000000" colorSelText="#FFFFFF" colorItemBkgnd="#FFFFFF" colorItemSelBkgnd="rgb(51,153,255)" />
+            <editstyle inset="5,0,5,0" colorText="#000000" align="left" colorBkgnd="#FFFFFF" />
+            <items>
+              <item text="Brilliant and brilliant" icon="0" data="0" />
+              <item text="Spectral Cycle" icon="1" data="1" />
+              <item text="Color breathing" icon="2" data="2" />
+              <item text="Red Fixed_on" icon="3" data="3" />
+              <item text="Green Fixed_on" icon="4" data="4" />
+              <item text="Blue Fixed_on" icon="5" data="5" />
+              <item text="Yellow Fixed_on" icon="6" data="6" />
+              <item text="Violet Fixed_on" icon="7" data="7" />
+              <item text="Indigo Fixed_on" icon="8" data="8" />
+              <item text="White Fixed_on" icon="9" data="9" />
+              <item text="Mixed color Fixed_on" icon="10" data="10" />
+              <item text="Lighting off" icon="11" data="11" />
+            </items>
+          </combobox>
+          <window pos="108,246" size="610, 180" colorBkgnd="#4f4f4f55" layout="hbox" gravity="center">
+            <window weight="1" gravity="center" />
+            <window tabHeight="0" cursel="0" layout="hbox" gravity="center">
+              <text name="text_side_brightness" pos="184,24" extend="10,10,10,10">Brightness</text>
+              <sliderbar name="bar_side_brightness" size="280, 24" thumbInRail="0" alpha="200" width="280" value="7" min="0" max="7" pos="176,48" bkgndSkin="skin_bg_progress_bg_png" posSkin="skin_bg_progress_pos_png" thumbSkin="skin_state_progres_thum_png" />
+            </window>
+            <window weight="1" gravity="center" />
+          </window>
+        </page>
+      </page2>
+      <page2 title="" tip="Headset" />
+    </tabctrl2>
+  </root>
+</SOUI>
