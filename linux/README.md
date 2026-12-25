@@ -54,7 +54,7 @@ The Panel LED routine at 0x41fa00 constructs report 07 FF. The reconstructed lay
 
 This is cross-checked against the vendor's ledeffect.xml four-field records and explicit stores in the disassembly. It is not hardware-verified. LED writes are disabled by default and require an explicit experimental-write checkbox.
 
-The original positions.xml contains 117 entries with key rectangles, Windows virtual-key IDs and USB HID usages. The 22 effect names and four setting fields are preserved. The vendor macro.xml has two top-level elements (config and macro); the loader wraps this malformed multi-root form before parsing.
+The original positions.xml contains 117 entries; 88 have visible hit rectangles with Windows virtual-key IDs and USB HID usages. The GTK3 keyboard page uses the exact 600×291 img_keboard_demo.png artwork (with normal/checked/floating variants also bundled) and overlays the corresponding vendor hit rectangles, so the real legends and the six A1–A6 macro keys remain visible. The 22 effect names and ordering are confirmed by the effect-menu screenshot in the main-branch screenshots commit. The vendor macro.xml has two top-level elements (config and macro); the loader wraps this malformed multi-root form before parsing.
 
 ## Not yet implemented
 
