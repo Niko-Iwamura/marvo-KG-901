@@ -48,6 +48,7 @@ install: $(TARGET)
 uninstall:
 	rm -f $(DESTDIR)$(PREFIX)/bin/$(TARGET)
 	rm -rf $(DESTDIR)$(DATADIR)
+	rm -rf $(DESTDIR)$(PREFIX)/share/doc/marvo-kg901
 	rm -f $(DESTDIR)/etc/udev/rules.d/70-marvo-kg901.rules
 
 clean:
