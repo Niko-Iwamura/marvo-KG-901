@@ -1,0 +1,120 @@
+<positions>
+    <!-- <pos rect="0,0,0,0" color="#ffffffff" id="0" va="0" name="template"/> -->
+    <pos rect="0,0,0,0" id="0" va="50" name="K42"/>
+    <pos rect="60,187,21,22" id="0" va="100" name="\|"/>
+    <pos rect="0,0,0,0" id="0" va="133" name="K107"/>
+    <pos rect="0,0,0,0" id="0" va="135" name="K56"/>
+    <pos rect="0,0,0,0" id="0" va="136" name="ROMA"/>
+    <pos rect="0,0,0,0" id="0" va="137" name="K14"/>
+    <pos rect="0,0,0,0" id="0" va="138" name="CHG"/>
+    <pos rect="0,0,0,0" id="0" va="139" name="NCHG"/>
+    <pos rect="0,0,0,0" id="0" va="144" name="K151"/>
+    <pos rect="0,0,0,0" id="0" va="145" name="K150"/>
+    <pos rect="0,0,0,0" id="0" va="208" name="G1"/>
+    <pos rect="0,0,0,0" id="0" va="209" name="G2"/>
+    <pos rect="0,0,0,0" id="0" va="210" name="G3"/>
+    <pos rect="18 ,50,21,22" id="27" va="41" name="Esc"/>
+    <pos rect="84 ,50,21,22" id="112" va="58" name="F1"/>
+    <pos rect="116,50,21,22" id="113" va="59" name="F2"/>
+    <pos rect="147,50,21,22" id="114" va="60" name="F3"/>
+    <pos rect="180,50,21,22" id="115" va="61" name="F4"/>
+    <pos rect="227,50,21,22" id="116" va="62" name="F5"/>
+    <pos rect="260,50,21,22" id="117" va="63" name="F6"/>
+    <pos rect="290,50,21,22" id="118" va="64" name="F7"/>
+    <pos rect="323,50,21,22" id="119" va="65" name="F8"/>
+    <pos rect="370,50,21,22" id="120" va="66" name="F9"/>
+    <pos rect="401,50,21,22" id="121" va="67" name="F10"/>
+    <pos rect="432,50,21,22" id="122" va="68" name="F11"/>
+    <pos rect="463,50,21,22" id="123" va="69" name="F12"/>
+    <pos rect="503,50,21,22" id="300" va="70" name="PrintScreen"/>
+    <pos rect="534,50,21,22" id="145" va="71" name="ScrollLock"/>
+    <pos rect="567,50,21,22" id="19" va="72" name="Pause"/>
+    <pos rect="18 ,92,21,22" id="192" va="53" name="~"/>
+    <pos rect="51 ,92,21,22" id="49" va="30" name="1"/>
+    <pos rect="84 ,92,21,22" id="50" va="31" name="2"/>
+    <pos rect="117,92,21,22" id="51" va="32" name="3"/>
+    <pos rect="147,92,21,22" id="52" va="33" name="4"/>
+    <pos rect="180,92,21,22" id="53" va="34" name="5"/>
+    <pos rect="213,92,21,22" id="54" va="35" name="6"/>
+    <pos rect="243,92,21,22" id="55" va="36" name="7"/>
+    <pos rect="275,92,21,22" id="56" va="37" name="8"/>
+    <pos rect="306,92,21,22" id="57" va="38" name="9"/>
+    <pos rect="339,92,21,22" id="48" va="39" name="0"/>
+    <pos rect="370,92,21,22" id="189" va="45" name="-"/>
+    <pos rect="401,92,21,22" id="187" va="46" name="="/>
+    <pos rect="432,92,50,22" id="8" va="42" name="Backspace"/>
+    <pos rect="503,92,21,22" id="301" va="73" name="Insert"/>
+    <pos rect="536,92,21,22" id="292" va="74" name="Home"/>
+    <pos rect="567,92,21,22" id="289" va="75" name="PageUp"/>
+    <pos rect="0,0,0,0" id="400" va="83" name="NumLock"/>
+    <pos rect="0,0,0,0" id="367" va="84" name="Pad /"/>
+    <pos rect="0,0,0,0" id="106" va="85" name="Pad *"/>
+    <pos rect="0,0,0,0" id="109" va="86" name="Pad -"/>
+    <pos rect="18 ,125,35,22" id="9" va="43" name="Tab"/>
+    <pos rect="67 ,125,21,22" id="81" va="20" name="Q"/>
+    <pos rect="99 ,125,21,22" id="87" va="26" name="W"/>
+    <pos rect="131,125,21,22" id="69" va="8" name="E"/>
+    <pos rect="163,125,21,22" id="82" va="21" name="R"/>
+    <pos rect="195,125,21,22" id="84" va="23" name="T"/>
+    <pos rect="227,125,21,22" id="89" va="28" name="Y"/>
+    <pos rect="259,125,21,22" id="85" va="24" name="U"/>
+    <pos rect="291,125,21,22" id="73" va="12" name="I"/>
+    <pos rect="322,125,21,22" id="79" va="18" name="O"/>
+    <pos rect="353,125,21,22" id="80" va="19" name="P"/>
+    <pos rect="386,125,21,22" id="219" va="47" name="["/>
+    <pos rect="418,125,21,22" id="221" va="48" name="]"/>
+    <pos rect="449,125,33,22" id="220" va="49" name="\"/>
+    <pos rect="503,125,21,22" id="302" va="76" name="Del"/>
+    <pos rect="536,125,21,22" id="291" va="77" name="End"/>
+    <pos rect="567,125,21,22" id="290" va="78" name="PageDown"/>
+    <pos rect="0,0,0,0" id="103" va="95" name="Pad 7"/>
+    <pos rect="0,0,0,0" id="104" va="96" name="Pad 8"/>
+    <pos rect="0,0,0,0" id="105" va="97" name="Pad 9"/>
+    <pos rect="0,0,0,0" id="107" va="87" name="Pad +"/>
+    <pos rect="18 ,156,45,24" id="20" va="57" name="CapsLock"/>
+    <pos rect="75 ,156,21,22" id="65" va="4" name="A"/>
+    <pos rect="107 ,156,21,22" id="83" va="22" name="S"/>
+    <pos rect="139,156,21,22" id="68" va="7" name="D"/>
+    <pos rect="171,156,21,22" id="70" va="9" name="F"/>
+    <pos rect="203,156,21,22" id="71" va="10" name="G"/>
+    <pos rect="235,156,21,22" id="72" va="11" name="H"/>
+    <pos rect="268,156,21,22" id="74" va="13" name="J"/>
+    <pos rect="299,156,21,22" id="75" va="14" name="K"/>
+    <pos rect="330,156,21,22" id="76" va="15" name="L"/>
+    <pos rect="361,156,21,22" id="186" va="51" name=";"/>
+    <pos rect="393,156,21,22" id="222" va="52" name="'"/>
+    <pos rect="424,156,58,22" id="13" va="40" name="Enter"/>
+    <pos rect="0,0,0,0" id="100" va="92" name="Pad 4"/>
+    <pos rect="0,0,0,0" id="101" va="93" name="Pad 5"/>
+    <pos rect="0,0,0,0" id="102" va="94" name="Pad 6"/>
+    <pos rect="18 ,187,29,24" id="160" va="225" name="LeftShif"/>
+    <pos rect="91 ,187,21,24" id="90" va="29" name="Z"/>
+    <pos rect="124,187,21,24" id="88" va="27" name="X"/>
+    <pos rect="157,187,21,22" id="67" va="6" name="C"/>
+    <pos rect="188,187,21,22" id="86" va="25" name="V"/>
+    <pos rect="219,187,21,22" id="66" va="5" name="B"/>
+    <pos rect="252,187,21,22" id="78" va="17" name="N"/>
+    <pos rect="283,187,21,22" id="77" va="16" name="M"/>
+    <pos rect="314,187,21,22" id="188" va="54" name=","/>
+    <pos rect="346,187,21,22"  id="190" va="55" name="."/>
+    <pos rect="377,187,21,22" id="191" va="56" name="/"/>
+    <pos rect="409,187,73,22" id="417" va="229" name="RightShift"/>
+    <pos rect="534,187,21,22" id="294" va="82" name="ArrowUp"/>
+    <pos rect="0,0,0,0" id="97" va="89" name="Pad 1"/>
+    <pos rect="0,0,0,0" id="98" va="90" name="Pad 2"/>
+    <pos rect="0,0,0,0" id="99" va="91" name="Pad 3"/>
+    <pos rect="0,0,0,0" id="269" va="88" name="Pad Enter"/>
+    <pos rect="18 ,222,28,22" id="162" va="224" name="LeftCtrl"/>
+    <pos rect="58 ,222,28,22" id="347" va="227" name="LeftWin"/>
+    <pos rect="99 ,222,28,22" id="164" va="226" name="LeftAtl"/>
+    <pos rect="140,220,185,22" id="32" va="44" name="Spacebar"/>
+    <pos rect="338,219,28,22" id="421" va="230" name="RightAlt"/>
+    <pos rect="0,0,26,21" id="348" va="231" name="RightWin"/>
+    <pos rect="417,219,28,22" id="349" va="101" name="App"/>
+    <pos rect="456,219,28,22" id="419" va="228" name="RightCtrl"/>
+    <pos rect="503,218,21,22" id="293" va="80" name="ArrowLeft"/>
+    <pos rect="536,218,21,22" id="296" va="81" name="ArrowDown"/>
+    <pos rect="567,218,21,22" id="295" va="79" name="ArrowRight"/>
+    <pos rect="0,0,0,0" id="96" va="98" name="Pad 0"/>
+    <pos rect="0,0,0,0" id="110" va="99" name="Pad ."/>
+</positions>
