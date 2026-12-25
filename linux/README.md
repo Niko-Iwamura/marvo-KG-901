@@ -4,7 +4,7 @@ A native C/GTK3 utility for the Marvo KG-901 gaming keyboard. It replaces the Wi
 
 **Implemented:** HID discovery/connect/disconnect for VID:PID 1a2c:99f4, the vendor status transaction, a 22-effect Panel LED editor, opt-in LED feature-report writes, a 117-entry vendor key map, and an offline macro XML editor. The packet implementation is static reverse engineering and still needs validation on a physical keyboard.
 
-## Build (Debian / Ubuntu / Kubuntu)
+## Original vendor XML corpus\n\nThe full recovered XML corpus from the nested vendor archive is preserved under `data/vendor-original/`, including the original operational files (`config.xml`, `ledeffect.xml`, `macro.xml`, `record.xml`, `sidemodel.xml`, `positions.xml`) and the original SOUI UI definitions. See [`docs/vendor-xml-format.md`](docs/vendor-xml-format.md) for field-by-field schema notes, multi-root document handling, macro assignment mapping, and confidence boundaries. Original files are preserved as fixtures; the Linux app must not silently rewrite or discard unknown vendor fields.\n\nThe `record.xml` file contains six assignments for Insert/Home/PageUp/Delete/End/PageDown, confirming the A1–A6 alternate macro layer. `sidemodel.xml` contains 12 brightness values on a different scale from the Panel LED controls; it is not yet a hardware feature until its packet path is decoded.\n\n## Build (Debian / Ubuntu / Kubuntu)
 
 ```sh
 sudo apt install build-essential pkg-config libgtk-3-dev libhidapi-dev libxml2-dev
@@ -56,7 +56,7 @@ This is cross-checked against the vendor's ledeffect.xml four-field records and 
 
 The original positions.xml contains 117 entries; 88 have visible hit rectangles with vendor key IDs and USB HID usages. The six A1–A6 labels are aliases for standard navigation keys, not additional physical keys. The XML `id` field is treated as a vendor key ID (not assumed to be a Windows VK), while `va` is preserved as the USB HID usage. The GTK3 keyboard page uses the exact 600×291 img_keboard_demo.png artwork (with normal/checked/floating variants also bundled) and overlays the corresponding vendor hit rectangles, so the real legends remain visible. The six right-side dual-purpose keys are identified with both labels: A1/Insert, A2/Home, A3/Page Up, A4/Delete, A5/End and A6/Page Down; the GTK selection readout reports both the normal function and macro-layer label. The 22 effect names and ordering are confirmed by the effect-menu screenshot in the main-branch screenshots commit. The vendor macro.xml has two top-level elements (config and macro); the loader wraps this malformed multi-root form before parsing.
 
-## Not yet implemented
+## Current implementation boundary\n\nThe XML corpus now establishes more of the desktop data model than the first port pass handled. The current executable still does not expose a complete editor for `record.xml`, `sidemodel.xml`, or the shortcut definitions in `config.xml`; these are documented and preserved, not falsely advertised as functional device controls. Macro recording and device upload are not implemented.\n\n## Not yet implemented
 
 Macro recording/upload, per-key RGB, hidden side-LED commands, P1/P2/P3 onboard profile switching, flash persistence, tray behavior and factory Restore are not enabled. The binary contains additional packet prefixes (including 07 F0 AA and a 07 FF ... FF 20 side path), but their full semantics have not been established. No guessed commands are emitted.
 
