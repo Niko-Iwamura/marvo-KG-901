@@ -43,9 +43,9 @@
     <pos rect="370,92,21,22" id="189" va="45" name="-"/>
     <pos rect="401,92,21,22" id="187" va="46" name="="/>
     <pos rect="432,92,50,22" id="8" va="42" name="Backspace"/>
-    <pos rect="503,92,21,22" id="301" va="73" name="Insert"/>
-    <pos rect="536,92,21,22" id="292" va="74" name="Home"/>
-    <pos rect="567,92,21,22" id="289" va="75" name="PageUp"/>
+    <pos rect="503,92,21,22" id="301" va="73" name="Insert" alt="A1"/>
+    <pos rect="536,92,21,22" id="292" va="74" name="Home" alt="A2"/>
+    <pos rect="567,92,21,22" id="289" va="75" name="PageUp" alt="A3"/>
     <pos rect="0,0,0,0" id="400" va="83" name="NumLock"/>
     <pos rect="0,0,0,0" id="367" va="84" name="Pad /"/>
     <pos rect="0,0,0,0" id="106" va="85" name="Pad *"/>
@@ -64,9 +64,9 @@
     <pos rect="386,125,21,22" id="219" va="47" name="["/>
     <pos rect="418,125,21,22" id="221" va="48" name="]"/>
     <pos rect="449,125,33,22" id="220" va="49" name="\"/>
-    <pos rect="503,125,21,22" id="302" va="76" name="Del"/>
-    <pos rect="536,125,21,22" id="291" va="77" name="End"/>
-    <pos rect="567,125,21,22" id="290" va="78" name="PageDown"/>
+    <pos rect="503,125,21,22" id="302" va="76" name="Del" alt="A4"/>
+    <pos rect="536,125,21,22" id="291" va="77" name="End" alt="A5"/>
+    <pos rect="567,125,21,22" id="290" va="78" name="PageDown" alt="A6"/>
     <pos rect="0,0,0,0" id="103" va="95" name="Pad 7"/>
     <pos rect="0,0,0,0" id="104" va="96" name="Pad 8"/>
     <pos rect="0,0,0,0" id="105" va="97" name="Pad 9"/>
