@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<record code="301" type="3" repeat="0" name="Insert" group="Minimize all window">
+    <item code="91" state="1" delay="1"/>
+    <item code="77" state="1" delay="1"/>
+    <item code="91" state="0" delay="0"/>
+    <item code="77" state="0" delay="0"/>
+</record>
