@@ -200,9 +200,9 @@ static gboolean key_press(GtkWidget *widget, GdkEventButton *event, gpointer use
             GtkWidget *label = g_object_get_data(G_OBJECT(widget), "selection-label");
             if (label) {
                 char *text = key->alternate_name
-                    ? g_strdup_printf("%s / %s — normal key: %s; USB HID usage %d (0x%02X)",
-                        key->alternate_name, key->name, key->name, key->usage, key->usage)
-                    : g_strdup_printf("%s — Windows VK %d, USB HID usage %d (0x%02X)",
+                    ? g_strdup_printf("%s (macro layer) / %s (standard key); vendor key ID %d; USB HID usage %d (0x%02X)",
+                        key->alternate_name, key->name, key->vk, key->usage, key->usage)
+                    : g_strdup_printf("%s — vendor key ID %d, USB HID usage %d (0x%02X)",
                         key->name, key->vk, key->usage, key->usage);
                 gtk_label_set_text(GTK_LABEL(label), text);
                 g_free(text);
